@@ -26,8 +26,6 @@ hobo_inside <- read_excel(
   sheet = "envir-inside"
 )
 
-#Para DPV exterior del invernadero
-
 # 3.Diccionarios
 
 # 3.1 hobo-outside
@@ -97,7 +95,7 @@ glimpse(hobo_outside)
 
 validar_hobo_outside <- function(datos) {
 
-  #Para fecha y hora solo verificamos que no haya datos faltantes
+  #Para fecha y hora verificamos que no haya datos NA
 
   # Fechas sin NA
   fechas_ok <- !anyNA(datos$`date_hobo-out_iso`)
@@ -195,6 +193,44 @@ validar_hobo_inside <- function(datos) {
 validar_hobo_inside (hobo_inside)
 
 # Todo OK, dentro de los valores del diccionario
+
+# 4.3 Validación de cantidad de registros y duplicados
+
+#Del 1 de may 26 hasta 28 de feb 27, mediciones cada 10 minutos:
+# 304 días x 6 registros/hora x 24 horas = 43.776 registros
+
+validar_registros <- function(fecha, hora) {
+
+  fecha_hora <- paste(
+    as.Date(fecha),
+    format(hora, "%H:%M:%S")
+  )
+
+  cantidad_ok <- length(fecha_hora) == 43776
+
+  #que no hayan registros duplicados, ni de fecha ni de hora:
+  duplicados_ok <- !anyDuplicated(fecha_hora)
+
+  marca <- function(x) ifelse(isTRUE(x), "OK", "FALLA")
+
+  cat("Cantidad de registros:", marca(cantidad_ok), "\n")
+  cat("Sin duplicados:", marca(duplicados_ok), "\n")
+}
+
+
+# Validación hobo-outside
+
+validar_registros(
+  hobo_outside$`date_hobo-out_iso`,
+  hobo_outside$`time_hobo-out_hhmmss`
+)
+
+# Validación hobo-inside
+
+validar_registros(
+  hobo_inside$`date_hobo-in_iso`,
+  hobo_inside$`time_hobo-in_hhmmss`
+)
 
 # 5. Cálculo del DPV usando fórmula de DPV con datos de temperatura y humedad relativa
 
