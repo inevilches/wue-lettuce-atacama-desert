@@ -143,9 +143,20 @@ Buscamos aumentar la eficiencia del uso del agua en producciones de lechugas hid
 2. El ambiente donde se produce la mayor eficiencia de agua gravimétrica a cosecha, ¿es el mismo donde se produce la mayor eficiencia del uso de agua fisiológica?
 3. ¿Cómo se modifica la Eficiencia en el Uso del Agua en los distintos ambientes a medida que las lechugas crecen en el invernadero?
 
-## :microscope: Resultados
+## ⚙️: Metodología del estudio
 
-### Ambiente de invernadero
+El experimento se realizó en la Estación Atacama de la Pontificia Universidad Católica de Chile, ubicada a 70 km al sur de Iquique, región de Tarapacá, coordenadas -20.819647°; -70.154947° en la localidad de Alto Patache. La estación se encuentra a 4 km de la costa a 800 m.s.n.m., sobre el farellón costero, con una clasificación de clima Koppen BWh, desierto cálido (Beck et al., 2018). 
+
+La cubierta del invernadero es de policarbonato celular color cristal con filtro UV, su orientación es noreste-suroeste, con vientos sur y suroeste predominantes. Dentro del invernadero se utilizarán 4 piscinas hidropónicas de 2,44 por 1,22 metros divididas en el centro, obteniendo 8 mesas de 1,18 x 1,16 metros en su diámetro interior y forradas en polietileno negro de 0,2 mm de espesor. Se utilizarán paneles flotantes de poliestireno expandido de 30 mm de espesor y forrados en polietileno blanco para evitar su absorción de agua. Los paneles se perforarán para instalar 42 plantas por mesa a una densidad de 30,6 plantas por m^2. Para las mediciones, solo se considerarán las plantas al centro de la mesa, cosechando una por día a lo largo de un mes, dando un total de 28 plantas por mesa para medir. Debido a la existencia de un solo invernadero para realizar la totalidad de experimentos, los tratamientos se realizaron en diferentes periodos temporales consecutivos. 
+
+Para ello, se cultivarán lechugas (*Lactuca sativa*) del tipo Española cv. Fabietto (Rijk Zwaan) y se utilizará solución Hoagland al 50% como base nutricional aplicada al agua de niebla capturada en la misma zona. El pH se mantendrá entre 5,5 y 6,0 a través de aplicaciones de ácido fosfórico e hidróxido de potasio si fuese necesario. La oxigenación será a partir de una bomba de aire de 4,5 m3 h-1 35 kPa (modelo HT650, Sunsun, China) que estará permanentemente encendida y cuya alimentación eléctrica provendrá de una planta solar perteneciente a la estación experimental.
+
+Las temporadas utilizadas fueron dos: invierno y verano, con dos ciclos productivos para cada época (dos repeticiones). Los tratamientos ambientales también fueron dos: T1 y T2, modificando solo las condiciones ambientales al interior del invernadero de forma pasiva (apertura de ventanas laterales, uso de malla sombreadora) sin dispositivos que modifiquen el ambiente de forma activa como enfriadores, mist, etc. El resto de las condiciones del cultivo se mantuvieron iguales: nutrición, tratamientos fitosanitarios, variedades de las plantas, oxigenación del agua, mantención del pH y la conductividad eléctrica.
+
+## :microscope: Resultados
+Antes de analizar las preguntas exploratorias, analizaremos el ambiente de invernadero al que estuvieron expuestas las plantas en las combinaciones de temporada y tratamientos:
+
+### :thermometer: Ambiente de invernadero: DPV
 
 El déficit de presión de vapor (DPV) nos indica qué tan demandante de agua se encuentra una atmósfera, provocando mayor transpiración en las plantas a medida que aumenta el déficit. Según la literatura, un DPV muy alto puede disminuir la Eficiencia en el Uso del Agua.
 
@@ -160,6 +171,28 @@ Para analizar cómo los tratamientos dentro del invernadero afectaron el valor d
     </td>
   </tr>
 </table>
+
+Visualmente, observamos que el T1 en verano al interior del invernadero muestra la mayor demanda evaporativa de las 4 combinaciones temporada-tratamiento, especialmente en las horas centrales del día.
+
+Como nuestro experimento se realizó en distintos momentos temporales, el mapa de calor nos permite observar en qué periodos la demanda evaporativa fue mayor, pero no permite distinguir el efecto de los tratamientos sobre el DPV. Debido a que los tratamientos modifican el ambiente del invernadero de una forma pasiva, el DPV interior depende tanto de las condiciones ambientales exteriores como del tratamiento ambiental aplicado. Así, para comparar el comportamiento de cada tratamiento por sobre el DPV, realizamos regresiones lineales entre los valores de DPV interior y exterior del invernadero:
+
+<table>
+    </td>
+    <td width="35%">
+      <img src="plot/04-regresion-dpv.png"
+           alt="Regresión DPV invernadero"
+           width="100%">
+    </td>
+  </tr>
+</table>
+
+Podemos observar que las diferencias entre tratamientos son más evidentes durante el verano. En verano, el tratamiento 1 presenta una tasa de incremento del DPV interior mayor que con el tratamiento 2. En cambio, el tratamiento 2 muestra una relación más estable tanto en invierno como en verano, con valores de pendiente similares en ambos periodos.
+
+Así, se sugiere que el tratamiento 2 ayudaría a mantener un ambiente con una menor demanda evaporativa al interior del invernadero, particularmente en verano y con condiciones de mayor DPV exterior.
+
+### :sunny: Ambiente de invernadero: DLI
+
+
 
 ### Eficiencia del Uso del Agua a los 28 días de trasplante
 Respondiendo la pregunta 1: 
