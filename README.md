@@ -191,8 +191,23 @@ Podemos observar que las diferencias entre tratamientos son más evidentes duran
 Así, se sugiere que el tratamiento 2 ayudaría a mantener un ambiente con una menor demanda evaporativa al interior del invernadero, particularmente en verano y con condiciones de mayor DPV exterior.
 
 ### :sunny: Ambiente de invernadero: DLI
+Para complementar el análisis de DPV, que nos habla de la demanda atmosférica, incorporamos el análisis de DLI, que nos habla del potencial de producción de biomasa.
 
+El Daily Light Integral (DLI) nos indica la cantidad total de fotones fotosintéticamente activos recibidos por unidad de superficie durante un día (mol m⁻² día⁻¹). Esta variable integra la intensidad lumínica y la duración de la exposición a la luz. Al analizarlo, podemos comparar la disponibilidad de radiación al interior del invernadero entre temporadas y tratamientos y evaluar el potencial de producción de biomasa asociado a estas condiciones. En nuestro estudio, los valores de DLI observados al interior del invernadero fueron los siguientes:
 
+<table>
+    </td>
+    <td width="35%">
+      <img src="plot/05-boxplot-dli-inside.png"
+           alt="Regresión DPV invernadero"
+           width="100%">
+    </td>
+  </tr>
+</table>
+
+A partir de esta figura, es posible observar que durante el invierno las plantas bajo el T1 estuvieron expuestas a una mayor disponibilidad diaria de luz que aquellas bajo T2 en la misma temporada, con valores promedio de DLI de 8,13 y 6,51 mol m⁻² día⁻¹. En verano la situación fue contraria, con promedios de 17,8 y 19,8 mol m⁻² día⁻¹ para T1 y T2, respectivamente. Tanto en Invierno-T1 como en Verano-T2, los casos con mayor DLI, la distribución de los valores fue mayor. Llama la atención presencia de un grupo de días en Verano-T1 con valores de DLI considerablemente inferiores al resto, posiblemente asociado a la presencia de niebla de la zona.
+
+Al considerar en conjunto los resultados de DPV y DLI, podemos observar que durante el verano el T2 presentó condiciones potencialmente favorables para una alta Eficiencia en el Uso del Agua, al combinar una menor demanda evaporativa con una mayor disponibilidad diaria de luz. Sin embargo, dado que los tratamientos se realizaron en distintos períodos temporales, estas diferencias no pueden atribuirse exclusivamente al efecto del tratamiento. Será necesario analizar el crecimiento de las plantas y su consumo de agua para determinar si estas condiciones ambientales se traducen en una mayor Eficiencia en el Uso del Agua.
 
 ### Eficiencia del Uso del Agua a los 28 días de trasplante
 Respondiendo la pregunta 1: 
