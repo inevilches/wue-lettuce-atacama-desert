@@ -1,5 +1,8 @@
 
 #09-grafico-wue-gravimetrica.R
+# Cálculo y comparación de la Eficiencia del Uso del Agua
+# gravimétrica a los 28 días después de trasplante,
+# según temporada y tratamiento.
 
 # 1. Instalar paquetes y cargar librerías
 
@@ -10,207 +13,80 @@ library(readxl)
 library(lubridate)
 library (ggh4x)
 
-# 2. Importación de datos
+# 2. Obtención de la base de datos validada
+
+source("scripts/08-validacion-biomasa-agua.R")
+
+# 2.1 Revisión de la base de datos integrada
+
+glimpse(lechugas_agua)
+
+print(nrow(lechugas_agua))
+
+print(ncol(lechugas_agua))
 
 
-
-
-
-
-# Validación de registros de lechugas
-
-validar_registros(lechugas)
-
-# Validación de registros de piscinas
-
-validar_registros(piscinas)
-
-# Todo dio OK
-
-# 4.6.3 Validación de correspondencia entre tablas.
-# Queremos que los registros sean 1:1 entre lechugas y piscinas
-
-# Correspondencia entre las tablas originales
-
-variables_comunes <- c(
-  "season", "treatment", "rep", "pool",
-  "date-dat", "date-calendar"
-)
-
-# Registros de lechugas sin registro de piscina
-
-lechugas %>%
-  anti_join(piscinas, by = variables_comunes) %>%
-  nrow()
-
-# Registros de piscinas sin registro de lechuga
-
-piscinas %>%
-  anti_join(lechugas, by = variables_comunes) %>%
-  nrow()
-
-# En ambos casos es 0.
-
-# Correspondencia entre las tablas validadas
-
-lechugas_validadas %>%
-  anti_join(piscinas_validadas, by = variables_comunes) %>%
-  nrow()
-
-piscinas_validadas %>%
-  anti_join(lechugas_validadas, by = variables_comunes) %>%
-  nrow()
-
-# Tenemos 14 registros extras de piscina por eliminación de los 14 registros anómalos de biomasa.
-
-# 4.6.4 Correspondencia a los 28 DAT
-
-lechugas_validadas %>%
-  filter(`date-dat` == 28) %>%
-  anti_join(piscinas_validadas, by = variables_comunes) %>%
-  nrow()
-
-piscinas_validadas %>%
-  filter(`date-dat` == 28) %>%
-  anti_join(lechugas_validadas, by = variables_comunes) %>%
-  nrow()
-
-# Nos interesan los datos a los 28 DAT para este script y tenemos correspondencia total.
-
-
-
-# 5. Cálculo del consumo diario de agua por piscina
-
-consumo_agua <- piscinas_validadas %>%
-  group_by(season, treatment, rep, pool) %>%
-  arrange(`date-dat`, .by_group = TRUE) %>%
-  mutate(
-    consumo_diario_piscina = lag(`ns-volume_pool_l`) -
-      `ns-volume_pool_l`
-  ) %>%
-  ungroup()
-
-view(consumo_agua)
-
-# 5.1 Revisión del consumo diario de agua
-
-consumo_agua %>%
-  filter(
-    season == "winter",
-    treatment == 1,
-    rep == 1,
-    pool == 1
-  ) %>%
-  select(
-    `date-dat`,
-    `total-plants_pool_n`,
-    `ns-volume_pool_l`,
-    consumo_diario_piscina
-  ) %>%
-  view()
-
-# 5.2 Validación del consumo diario de agua
-
-summary(consumo_agua$consumo_diario_piscina)
-
-# Cantidad de NA (tendremos un NA en cada DAT 1, en total 64)
-
-sum(is.na(consumo_agua$consumo_diario_piscina))
-
-# Cantidad de consumos negativos
-
-sum(consumo_agua$consumo_diario_piscina < 0, na.rm = TRUE)
-
-# 6. Cálculo del consumo diario y acumulado de agua por planta
-
-# 6.1 Cálculo del consumo diario por planta
-
-consumo_agua <- consumo_agua %>%
-  group_by(season, treatment, rep, pool) %>%
-  arrange(`date-dat`, .by_group = TRUE) %>%
-  mutate(
-    plantas_dia_anterior = lag(`total-plants_pool_n`),
-
-    consumo_diario_planta = consumo_diario_piscina /
-      plantas_dia_anterior
-  ) %>%
-  ungroup()
-
-# 6.2 Cálculo del consumo acumulado por planta
-
-consumo_agua <- consumo_agua %>%
-  group_by(season, treatment, rep, pool) %>%
-  arrange(`date-dat`, .by_group = TRUE) %>%
-  mutate(
-    consumo_acumulado_planta = cumsum(
-      if_else(`date-dat` == 1, 0, consumo_diario_planta)
-    )
-  ) %>%
-  ungroup()
-
-# 7. Integración de los datos de biomasa y consumo de agua
-
-# 7.1 Unión de las tablas
-
-lechugas_agua <- lechugas_validadas %>%
-  left_join(
-    consumo_agua %>%
-      select(
-        all_of(variables_comunes),
-        consumo_diario_planta,
-        consumo_acumulado_planta
-      ),
-    by = variables_comunes,
-    relationship = "one-to-one"
-  )
-
-view(lechugas_agua)
-
-# 7.2 Validación de la unión
-
-# Cantidad de registros
-
-nrow(lechugas_agua)
-
-# Ausencia de NA en el consumo acumulado
-
-!anyNA(lechugas_agua$consumo_acumulado_planta)
-
-# Cantidad de registros a los 28 DAT
-
-lechugas_agua %>%
-  filter(`date-dat` == 28) %>%
-  nrow()
-
-# 7.3 Consumo acumulado de agua a los 28 DAT
-
-lechugas_agua %>%
-  filter(`date-dat` == 28) %>%
-  group_by(season, treatment) %>%
-  summarise(
-    n = n(),
-    minimo = min(consumo_acumulado_planta),
-    promedio = mean(consumo_acumulado_planta),
-    mediana = median(consumo_acumulado_planta),
-    maximo = max(consumo_acumulado_planta),
-    .groups = "drop"
-  ) %>%
-  view()
-
-# 8. Cálculo de la WUE gravimétrica
-
-# 8.1 Cálculo de la biomasa total
+# 3. Cálculo de la biomasa total por planta (suma hojas y raíces)
 
 lechugas_agua <- lechugas_agua %>%
   mutate(
-    fw_total = `fresh-weight_leaves_g` +
-      `fresh-weight_root_g`,
-
-    dw_total = `dry-weight_leaves_g` +
-      `dry-weight_root_g`
+    fw_total = `fresh-weight_leaves_g` + `fresh-weight_root_g`,
+    dw_total = `dry-weight_leaves_g` + `dry-weight_root_g`
   )
 
-# 8.2 Cálculo de las cuatro métricas de WUE gravimétrica
+# 3.1 Revisión de las variables de biomasa total
+# Primeros 5 registros
+
+lechugas_agua %>%
+  select(
+    `fresh-weight_leaves_g`,
+    `fresh-weight_root_g`,
+    fw_total,
+    `dry-weight_leaves_g`,
+    `dry-weight_root_g`,
+    dw_total
+  ) %>%
+  head(5) %>%
+  print(width = Inf)
+
+
+# 3.2 Validación de las variables calculadas
+
+# Ausencia de valores NA
+
+print(!anyNA(lechugas_agua$fw_total))
+
+print(!anyNA(lechugas_agua$dw_total))
+
+# Valores positivos de biomasa total
+
+print(all(lechugas_agua$fw_total > 0))
+
+print(all(lechugas_agua$dw_total > 0))
+
+# Coherencia entre peso fresco y seco total
+
+print(all(lechugas_agua$dw_total <= lechugas_agua$fw_total))
+
+# Cantidad de registros y columnas
+
+print(nrow(lechugas_agua))
+
+print(ncol(lechugas_agua))
+
+# 4. Cálculo de la WUE gravimétrica (g/L)
+#Calcularemos la WUE con 4 parámetros
+
+# Variable	  - parámetro de biomasa	         - Unidad
+#wue_fw_hojas	- Peso fresco de hojas	         -  g/L
+#wue_fw_total	- Peso fresco de planta completa -	g/L
+#wue_dw_hojas	- Peso seco de hojas	           -  g/L
+#wue_dw_total	- Peso seco de planta completa	 -  g/L
+
+
+# 4. Cálculo de la WUE gravimétrica (g/L)
+
+# 4.1 Cálculo de los cuatro parámetros de WUE
 
 lechugas_wue <- lechugas_agua %>%
   mutate(
@@ -239,23 +115,67 @@ lechugas_wue <- lechugas_agua %>%
     )
   )
 
-view(lechugas_wue)
+# 4.2 Revisión descriptiva de las métricas de WUE
 
-# 9. WUE gravimétrica a los 28 DAT
+lechugas_wue %>%
+  select(
+    wue_fw_hojas,
+    wue_fw_total,
+    wue_dw_hojas,
+    wue_dw_total
+  ) %>%
+  summary() %>%
+  print()
 
-# 9.1 Selección de los registros a cosecha
+# Cantidad de registros y columnas
+
+print(nrow(lechugas_wue))
+
+print(ncol(lechugas_wue))
+
+# 4.3 Coherencia entre las métricas de WUE
+
+lechugas_wue %>%
+  filter(`date-dat` > 1) %>%
+  summarise(
+    fw_ok = all(wue_fw_total > wue_fw_hojas),
+    dw_ok = all(wue_dw_total > wue_dw_hojas),
+    hojas_ok = all(wue_fw_hojas > wue_dw_hojas),
+    total_ok = all(wue_fw_total > wue_dw_total)
+  ) %>%
+  print()
+
+# 5. Selección de los registros a cosecha (28 DAT)
+
+# 5.1 Selección de los registros DAT 28
 
 wue_cosecha <- lechugas_wue %>%
   filter(`date-dat` == 28)
 
-view(wue_cosecha)
+print(nrow(wue_cosecha))
 
-# 9.2 Cálculo de la WUE promedio por repetición
+#view(wue_cosecha)
+
+# 5.2 Validación de los registros a cosecha
+
+wue_cosecha %>%
+  group_by(season, treatment, rep) %>%
+  summarise(
+    n_registros = n(),
+    n_piscinas = n_distinct(pool),
+    .groups = "drop"
+  ) %>%
+  print()
+
+# 6. Cálculo de la WUE promedio por repetición
+# Promedio de WUE de las ocho piscinas al DAT 28.
+# Las piscinas corresponden a pseudorreplicas, por lo que calculamos
+# un promedio por repetición experimental.
 
 wue_repeticiones <- wue_cosecha %>%
   group_by(season, treatment, rep) %>%
   summarise(
-    n_piscinas = n(),
+    n_piscinas = n_distinct(pool),
     wue_fw_hojas = mean(wue_fw_hojas),
     wue_fw_total = mean(wue_fw_total),
     wue_dw_hojas = mean(wue_dw_hojas),
@@ -263,11 +183,12 @@ wue_repeticiones <- wue_cosecha %>%
     .groups = "drop"
   )
 
-view(wue_repeticiones)
+print(wue_repeticiones, width = Inf)
 
-# 10. Cálculo de los promedios y desviaciones estándar
 
-# 10.1 Transformación de los datos a formato largo
+# 7. Cálculo de la WUE promedio por temporada y tratamiento
+
+# 7.1 Transformación de los datos a formato largo
 
 wue_largo <- wue_repeticiones %>%
   pivot_longer(
@@ -276,11 +197,11 @@ wue_largo <- wue_repeticiones %>%
     values_to = "wue"
   )
 
-view(wue_largo)
+print(wue_largo, n = 32)
 
-nrow(wue_largo)
 
-# 10.2 Cálculo de los promedios y desviaciones estándar
+# 7.2 Cálculo del promedio y desviación estándar
+# entre las dos repeticiones experimentales
 
 wue_resumen <- wue_largo %>%
   group_by(season, treatment, metrica) %>%
@@ -291,13 +212,34 @@ wue_resumen <- wue_largo %>%
     .groups = "drop"
   )
 
-view(wue_resumen)
+print(wue_resumen, n = 16)
 
-nrow(wue_resumen)
 
-# 11. Construcción del gráfico de WUE gravimétrica a los 28 DAT
+# 7.3 Validación de los resultados obtenidos
+# previo a la construcción del gráfico.
 
-# 11.1 Preparación de las variables para el gráfico
+# Cantidad de registros
+
+print(nrow(wue_resumen))
+
+# Dos repeticiones por temporada, tratamiento y métrica
+
+print(all(wue_resumen$n_repeticiones == 2))
+
+# Promedios finitos y positivos
+
+print(all(is.finite(wue_resumen$promedio) &
+            wue_resumen$promedio > 0))
+
+# Desviaciones estándar finitas y no negativas
+
+print(all(is.finite(wue_resumen$desviacion) &
+            wue_resumen$desviacion >= 0))
+
+
+# 8. Construcción del gráfico de WUE gravimétrica a los 28 DAT
+
+# 8.1 Preparación de los datos para la visualización
 
 wue_grafico <- wue_resumen %>%
   mutate(
@@ -330,9 +272,12 @@ wue_grafico <- wue_resumen %>%
     )
   )
 
-view(wue_grafico)
+print(wue_grafico, n = 16, width = Inf)
 
-# 11.2 Construcción del gráfico de barras
+
+# 8.2 Construcción del gráfico de WUE gravimétrica
+# Recordar activar librería
+# library(ggh4x)
 
 grafico_wue <- ggplot(
   wue_grafico,
@@ -399,14 +344,15 @@ grafico_wue <- ggplot(
     strip.text = element_text(face = "bold")
   )
 
-grafico_wue
+print(grafico_wue)
 
-# 12. Guardar el gráfico
 
-# Formato PNG
+# 9. Exportación del gráfico
+
+# 9.1 Exportación en formato PNG
 
 ggsave(
-  filename = "plot/06-grafico-wue-gravimetrica.png",
+  filename = "plot/09-grafico-wue-gravimetrica.png",
   plot = grafico_wue,
   width = 12,
   height = 9,
@@ -414,27 +360,12 @@ ggsave(
   dpi = 300
 )
 
-# Formato PDF
+# 9.2 Exportación en formato PDF
 
 ggsave(
-  filename = "pdf/06-grafico-wue-gravimetrica.pdf",
+  filename = "pdf/09-grafico-wue-gravimetrica.pdf",
   plot = grafico_wue,
   width = 12,
   height = 9,
   units = "in"
 )
-
-# 13. Comparación porcentual entre tratamientos
-
-wue_comparacion <- wue_resumen %>%
-  select(season, treatment, metrica, promedio) %>%
-  pivot_wider(
-    names_from = treatment,
-    values_from = promedio,
-    names_prefix = "T"
-  ) %>%
-  mutate(
-    diferencia_porcentual = ((T2 - T1) / T1) * 100
-  )
-
-view(wue_comparacion)
