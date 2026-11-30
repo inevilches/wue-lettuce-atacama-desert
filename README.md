@@ -139,7 +139,7 @@ Considerando estos antecedentes, tenemos una fuente de agua que, si bien no llev
 Buscamos aumentar la eficiencia del uso del agua en producciones de lechugas hidropónicas de un invernadero localizado en la costa de Tarapacá mediante la manipulación de la temperatura, radiación y déficit de presión de vapor. A través de distintos ambientes de un invernadero de bajo costo, tanto en invierno como en verano, se evaluará qué condiciones ambientales son las que llevan a una mayor producción de kilos por litro de agua bajo las condiciones ambientales de extrema aridez del desierto de Atacama. 
 
 ## :question: Preguntas exploratorias
-1. ¿Qué ambiente permite producir la mayor cantidad de kilos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?
+1. ¿Qué ambiente permite producir la mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?
 2. El ambiente donde se produce la mayor eficiencia de agua gravimétrica a cosecha, ¿es el mismo donde se produce la mayor eficiencia del uso de agua fisiológica?
 3. ¿Cómo se modifica la Eficiencia en el Uso del Agua en los distintos ambientes a medida que las lechugas crecen en el invernadero?
 
@@ -200,7 +200,7 @@ El Daily Light Integral (DLI) nos indica la cantidad total de fotones fotosinté
     <td width="35%">
       <img src="plot/05-boxplot-dli-inside.png"
            alt="Regresión DPV invernadero"
-           width="100%">
+           width="80%">
     </td>
   </tr>
 </table>
@@ -212,9 +212,40 @@ Al considerar en conjunto los resultados de DPV y DLI, podemos observar que dura
 ### Eficiencia del Uso del Agua a los 28 días de trasplante
 Respondiendo la pregunta 1: 
 
-*¿Qué ambiente permite producir la mayor cantidad de kilos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?*
+*¿Qué ambiente permite producir la mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?*
 
-Conocida generalmente como la Eficiencia del Uso del Agua gravimétrica, analizamos en qué ambiente obtuvimos una mayor cantidad de kilos por litro de agua.
+Esta pregunta nos invita a calcular la Eficiencia del Uso del Agua gravimétrica (WUE gravimétrica), analizando en qué ambiente obtuvimos una mayor cantidad de gramos de lechuga por litro de agua. Antes de mostrar los resultados, es necesario aclarar que la WUE gravimétrica puede calcularse de muchas formas distintas. La fórmula general para el WUE es:
+
+
+<p align="center">
+  <img src="images/10-formula-wue.png" width="350" alt="Fórmula WUE">
+</p>
+
+
+
+
+En la literatura se suelen omitir los detalles del cálculo, por lo que se dificulta la comparación de estos valores entre distintos estudios. Así, en este experimento, la WUE gravimétrica se calculó de 4 formas distintas:
+
+| Gráfico WUE | Biomasa utilizada (g) | Consumo hídrico total (L) | 
+|---|---|---|
+| a)  | Peso fresco de hojas | Consumo en un ciclo de cultivo | 
+| b)  | Peso fresco total (peso fresco hojas + peso fresco raíces) | Consumo en un ciclo de cultivo | 
+| c)  | Peso seco de hojas | Consumo en un ciclo de cultivo | 
+| d)  | Peso seco total (peso seco hojas + peso seco raíces) | Consumo en un ciclo de cultivo | 
+
+Para el consumo hídrico, solo se consideró el consumo de solución nutritiva durante un ciclo de cultivo correspondiente a 28 días, calculado como la suma de los litros de solución nutritiva consumidos a diario por la mesa completa. En ese periodo, la solución nutritiva de la piscina no fue rellenada ni renovada. No se consideró el agua de la limpieza inicial ni final, ni tampoco se diferenciaron los consumos por evaporación de los consumos de transpiración.
+
+<table>
+    </td>
+    <td width="35%">
+      <img src="plot/09-grafico-wue-gravimetrica.png"
+           alt="WUE gravimétrica"
+           width="100%">
+    </td>
+  </tr>
+</table>
+
+En la figura, podemos observar que en todos los casos las plantas producidas bajo el ambiente del tratamiento 2 (T2) presentan una mayor WUE gravimétrica, es decir, se produjeron más gramos por litro de agua, obteniendo una mayor Eficiencia en el Uso del Agua.
 
 ### Comparación Eficiencia del Uso del Agua gravimétrica y fisiológica
 Respondiendo la pregunta 2: 
