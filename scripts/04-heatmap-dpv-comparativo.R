@@ -11,6 +11,8 @@ library(lubridate)
 library(legendry)
 
 # 2. Importar datos outside e inside
+# Los datos ambientales fueron previamente validados
+# en el script 03-validacion-ambiental.R.
 
 # 2.1 hobo-outside
 
@@ -26,215 +28,11 @@ hobo_inside <- read_excel(
   sheet = "envir-inside"
 )
 
-# 3.Diccionarios
 
-# 3.1 hobo-outside
+# 3. Cálculo del DPV usando fórmula de DPV con datos de temperatura y humedad relativa.
+# calculamos DPV para cada registro y lo incorporamos a una tabla.
 
-diccionario_outside <- tribble(
-  ~variable, ~tipo, ~valores_admitidos, ~admite_na,
-
-  "id",
-  "entero", "1-43776, sin duplicados", FALSE,
-
-  "date_hobo-out_iso",
-  "fecha", "2026-05-01 a 2027-02-28", FALSE,
-
-  "time_hobo-out_hhmmss",
-  "hora", "00:00:00 a 23:50:00, cada 10 minutos", FALSE,
-
-  "radiation_hobo-out_umol-m2-s1",
-  "numérica", "0-2200", FALSE,
-
-  "temperature_hobo-out_c",
-  "numérica", "0-50", FALSE,
-
-  "hr_hobo-out_%",
-  "numérica", "1-100", FALSE
-)
-
-diccionario_outside
-
-view (diccionario_outside)
-
-# 3.2 hobo-inside
-
-diccionario_inside <- tribble(
-  ~variable, ~tipo, ~valores_admitidos, ~admite_na,
-
-  "id",
-  "entero", "1-43776, sin duplicados", FALSE,
-
-  "date_hobo-in_iso",
-  "fecha", "2026-05-01 a 2027-02-28", FALSE,
-
-  "time_hobo-in_hhmmss",
-  "hora", "00:00:00 a 23:50:00, cada 10 minutos", FALSE,
-
-  "radiation_hobo-in_umol-m2-s1",
-  "numérica", "0-2200", FALSE,
-
-  "temperature_hobo-in_c",
-  "numérica", "0-50", FALSE,
-
-  "hr_hobo-in_%",
-  "numérica", "1-100", FALSE
-)
-
-diccionario_inside
-
-view (diccionario_inside)
-
-# 4.Validación de los datos
-
-# 4.1 hobo-outside
-# Revisar estructura de datos
-
-glimpse(hobo_outside)
-
-# función de validación
-
-validar_hobo_outside <- function(datos) {
-
-  #Para fecha y hora verificamos que no haya datos NA
-
-  # Fechas sin NA
-  fechas_ok <- !anyNA(datos$`date_hobo-out_iso`)
-
-  # Horas sin NA
-  time_ok <- !anyNA(datos$`time_hobo-out_hhmmss`)
-
-  #Para radiación, temperatura y humedad relativa, validamos los registros del sensor
-
-  # Radiación: entre 0 y 2200
-  radiacion_ok <- all(
-    datos$`radiation_hobo-out_umol-m2-s1` >= 0 &
-      datos$`radiation_hobo-out_umol-m2-s1` <= 2200,
-    na.rm = FALSE
-  )
-
-  # Temperatura: entre 0 y 50
-  temperatura_ok <- all(
-    datos$`temperature_hobo-out_c` >= 0 &
-      datos$`temperature_hobo-out_c` <= 50,
-    na.rm = FALSE
-  )
-
-  # Humedad relativa: entre 1 y 100
-  hr_ok <- all(
-    datos$`hr_hobo-out_%` >= 1 &
-      datos$`hr_hobo-out_%` <= 100,
-    na.rm = FALSE
-  )
-
-  marca <- function(x) ifelse(isTRUE(x), "OK", "FALLA")
-
-  cat("Fechas sin NA", marca(fechas_ok), "\n")
-  cat("Horas sin NA", marca(time_ok), "\n")
-  cat("Radiación 0-2200", marca(radiacion_ok), "\n")
-  cat("Temperatura 0-50", marca(temperatura_ok), "\n")
-  cat("Humedad relativa 1-100", marca(hr_ok), "\n")
-
-}
-
-validar_hobo_outside(hobo_outside)
-
-# Todo OK, dentro de los valores del diccionario
-
-# 4.2 hobo-inside
-# Revisar estructura de datos
-
-glimpse(hobo_inside)
-
-# función de validación
-
-validar_hobo_inside <- function(datos) {
-
-  #Para fecha y hora solo verificamos que no haya saltos en la información
-
-  # Fechas sin NA
-  fechas_ok <- !anyNA(datos$`date_hobo-in_iso`)
-
-  # Horas sin NA
-  time_ok <- !anyNA(datos$`time_hobo-in_hhmmss`)
-
-  #Para radiación, temperatura y humedad relativa, validamos los registros del sensor
-
-  # Radiación: entre 0 y 2200
-  radiacion_ok <- all(
-    datos$`radiation_hobo-in_umol-m2-s1` >= 0 &
-      datos$`radiation_hobo-in_umol-m2-s1` <= 2200,
-    na.rm = FALSE
-  )
-
-  # Temperatura: entre 0 y 50
-  temperatura_ok <- all(
-    datos$`temperature_hobo-in_c` >= 0 &
-      datos$`temperature_hobo-in_c` <= 50,
-    na.rm = FALSE
-  )
-
-  # Humedad relativa: entre 1 y 100
-  hr_ok <- all(
-    datos$`hr_hobo-in_%` >= 1 &
-      datos$`hr_hobo-in_%` <= 100,
-    na.rm = FALSE
-  )
-
-  marca <- function(x) ifelse(isTRUE(x), "OK", "FALLA")
-
-  cat("Fechas sin NA", marca(fechas_ok), "\n")
-  cat("Horas sin NA", marca(time_ok), "\n")
-  cat("Radiación 0-2200", marca(radiacion_ok), "\n")
-  cat("Temperatura 0-50", marca(temperatura_ok), "\n")
-  cat("Humedad relativa 1-100", marca(hr_ok), "\n")
-
-}
-
-validar_hobo_inside (hobo_inside)
-
-# Todo OK, dentro de los valores del diccionario
-
-# 4.3 Validación de cantidad de registros y duplicados
-
-#Del 1 de may 26 hasta 28 de feb 27, mediciones cada 10 minutos:
-# 304 días x 6 registros/hora x 24 horas = 43.776 registros
-
-validar_registros <- function(fecha, hora) {
-
-  fecha_hora <- paste(
-    as.Date(fecha),
-    format(hora, "%H:%M:%S")
-  )
-
-  cantidad_ok <- length(fecha_hora) == 43776
-
-  #que no hayan registros duplicados, ni de fecha ni de hora:
-  duplicados_ok <- !anyDuplicated(fecha_hora)
-
-  marca <- function(x) ifelse(isTRUE(x), "OK", "FALLA")
-
-  cat("Cantidad de registros:", marca(cantidad_ok), "\n")
-  cat("Sin duplicados:", marca(duplicados_ok), "\n")
-}
-
-
-# Validación hobo-outside
-
-validar_registros(
-  hobo_outside$`date_hobo-out_iso`,
-  hobo_outside$`time_hobo-out_hhmmss`
-)
-
-# Validación hobo-inside
-
-validar_registros(
-  hobo_inside$`date_hobo-in_iso`,
-  hobo_inside$`time_hobo-in_hhmmss`
-)
-
-# 5. Cálculo del DPV usando fórmula de DPV con datos de temperatura y humedad relativa
-
-# 5.1 dpv-outside
+# 3.1 dpv-outside
 
 dpv_outside <- hobo_outside %>%
   mutate(
@@ -248,9 +46,13 @@ dpv_outside <- hobo_outside %>%
 
 summary(dpv_outside$dpv)
 
+#View(dpv_outside)
+
+# No hay NA y todos los valores son mayores a 0:
+
 all(dpv_outside$dpv >= 0, na.rm = FALSE)
 
-# 5.2 dpv-inside
+# 3.2 dpv-inside
 
 dpv_inside <- hobo_inside %>%
   mutate(
@@ -264,11 +66,16 @@ dpv_inside <- hobo_inside %>%
 
 summary(dpv_inside$dpv)
 
+#view(dpv_inside)
+
+# No hay NA y todos los valores son mayores a 0:
+
 all(dpv_inside$dpv >= 0, na.rm = FALSE)
 
-# 6. Promedio DPV por mes y hora
+# 4. Promedio DPV por mes y hora
+# Promediamos las mediciones horarias para cada día.
 
-# 6.1 dpv-outside
+# 4.1 dpv-outside
 
 dpv_outside_prom_meshora <- dpv_outside %>%
   mutate(
@@ -282,8 +89,9 @@ dpv_outside_prom_meshora <- dpv_outside %>%
   )
 
 glimpse(dpv_outside_prom_meshora)
+#view(dpv_outside_prom_meshora)
 
-# 6.2 dpv-inside
+# 4.2 dpv-inside
 
 dpv_inside_prom_meshora <- dpv_inside %>%
   mutate(
@@ -297,10 +105,11 @@ dpv_inside_prom_meshora <- dpv_inside %>%
   )
 
 glimpse(dpv_inside_prom_meshora)
+#View(dpv_inside_prom_meshora)
 
-# 7. Construcción del mapa de calor comparativo
+# 5. Construcción del mapa de calor comparativo
 
-# 7.1 Unión de los datos de DPV interior y exterior
+# 5.1 Unión de los datos de DPV interior y exterior en una sola tabla.
 
 dpv_comparativo <- bind_rows(
   dpv_outside_prom_meshora %>%
@@ -312,9 +121,9 @@ dpv_comparativo <- bind_rows(
 
 glimpse(dpv_comparativo)
 
-view(dpv_comparativo)
+#view(dpv_comparativo)
 
-# 7.2 Orden de los ambientes
+# 5.2 Orden de los ambientes para la visualización del heatmap.
 
 dpv_comparativo <- dpv_comparativo %>%
   mutate(
@@ -324,11 +133,17 @@ dpv_comparativo <- dpv_comparativo %>%
     )
   )
 
+# Comprobamos número de registros luego de la unión de las tablas:
+# 10 meses x 24 horas x 2 ambientes = 240 registros por ambiente.
+# 240 es la cantidad de celdas en el heatmap.
+
 count(dpv_comparativo, ambiente)
+
+# Comprobamos los límites para crear la escala y la leyenda del heatmap.
 
 range(dpv_comparativo$dpv_prom)
 
-# 7.3 Construcción del mapa de calor comparativo
+# 5.3 Construcción del mapa de calor comparativo
 
 # Tratamientos
 
@@ -350,7 +165,7 @@ temporadas <- tibble(
   temporada = c("Invierno", "Verano")
 )
 
-# 7.4. Construcción del mapa de calor comparativo
+# 5.4. Construcción del mapa de calor comparativo
 
 heatmap_dpv_comparativo <- ggplot(
   dpv_comparativo,
@@ -449,7 +264,7 @@ heatmap_dpv_comparativo <- ggplot(
   # Títulos y etiquetas
   labs(
     title = "Déficit de Presión de Vapor - Alto Patache",
-    subtitle = "Exterior v/s Interior invernadero | Mayo 2026 - Febrero 2027",
+    subtitle = "Exterior v/s Interior invernadero",
     x = NULL,
     y = NULL,
     fill = "DPV (kPa)"
@@ -469,12 +284,12 @@ heatmap_dpv_comparativo <- ggplot(
 
 heatmap_dpv_comparativo
 
-# 8. Exportación del gráfico comparativo
+# 6. Exportación del gráfico comparativo
 
 # Guardar en formato PNG
 
 ggsave(
-  filename = "plot/03-heatmap-dpv-comparativo.png",
+  filename = "plot/04-heatmap-dpv-comparativo.png",
   plot = heatmap_dpv_comparativo,
   width = 10,
   height = 9,
@@ -486,10 +301,53 @@ ggsave(
 # Guardar en formato PDF
 
 ggsave(
-  filename = "pdf/03-heatmap-dpv-comparativo.pdf",
+  filename = "pdf/04-heatmap-dpv-comparativo.pdf",
   plot = heatmap_dpv_comparativo,
   width = 10,
   height = 9,
   units = "in",
   bg = "white"
 )
+
+# 7. Cálculo de diferencias porcentuales DPV
+
+# 7.1 DPV promedio mensual por ambiente
+
+dpv_mensual <- dpv_comparativo %>%
+  group_by(mes, ambiente) %>%
+  summarise(
+    dpv_prom_mensual = mean(dpv_prom),
+    .groups = "drop"
+  )
+
+View(dpv_mensual)
+
+# 7.2 Diferencias porcentuales de DPV por mes
+
+dpv_diferencias <- dpv_mensual %>%
+  pivot_wider(
+    names_from = ambiente,
+    values_from = dpv_prom_mensual
+  ) %>%
+  mutate(
+    diferencia_kpa = interior - exterior,
+    diferencia_porcentual =
+      ((interior - exterior) / exterior) * 100
+  )
+
+View(dpv_diferencias)
+
+# Conclusiones:
+
+#En todos los meses el DPV promedio mensual fue mayor
+#al interior del invernadero respecto al exterior.
+#La mayor diferencia % es en diciembre (54.7%)
+#La menor diferencia % es en julio (12.6%)
+
+# 8. Creación de figuras intermedias vacías.
+# Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
+# se crea un documento con la numeración del script anterior a este que no
+# tiene figura en esas carpetas.
+
+file.create("plot/03-sin-figura.txt")
+file.create("pdf/03-sin-figura.txt")
