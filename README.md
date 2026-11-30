@@ -143,11 +143,11 @@ Buscamos aumentar la eficiencia del uso del agua en producciones de lechugas hid
 2. El ambiente donde se produce la mayor eficiencia de agua gravimétrica a cosecha, ¿es el mismo donde se produce la mayor eficiencia del uso de agua fisiológica?
 3. ¿Cómo se modifica la Eficiencia en el Uso del Agua en los distintos ambientes a medida que las lechugas crecen en el invernadero?
 
-## ⚙️: Metodología del estudio
+## ⚙️ Metodología del estudio
 
 El experimento se realizó en la Estación Atacama de la Pontificia Universidad Católica de Chile, ubicada a 70 km al sur de Iquique, región de Tarapacá, coordenadas -20.819647°; -70.154947° en la localidad de Alto Patache. La estación se encuentra a 4 km de la costa a 800 m.s.n.m., sobre el farellón costero, con una clasificación de clima Koppen BWh, desierto cálido (Beck et al., 2018). 
 
-La cubierta del invernadero es de policarbonato celular color cristal con filtro UV, su orientación es noreste-suroeste, con vientos sur y suroeste predominantes. Dentro del invernadero se utilizarán 4 piscinas hidropónicas de 2,44 por 1,22 metros divididas en el centro, obteniendo 8 mesas de 1,18 x 1,16 metros en su diámetro interior y forradas en polietileno negro de 0,2 mm de espesor. Se utilizarán paneles flotantes de poliestireno expandido de 30 mm de espesor y forrados en polietileno blanco para evitar su absorción de agua. Los paneles se perforarán para instalar 42 plantas por mesa a una densidad de 30,6 plantas por m^2. Para las mediciones, solo se considerarán las plantas al centro de la mesa, cosechando una por día a lo largo de un mes, dando un total de 28 plantas por mesa para medir. Debido a la existencia de un solo invernadero para realizar la totalidad de experimentos, los tratamientos se realizaron en diferentes periodos temporales consecutivos. 
+La cubierta del invernadero es de policarbonato celular color cristal con filtro UV, su orientación es noreste-suroeste, con vientos sur y suroeste predominantes. Dentro del invernadero se utilizarán 4 piscinas hidropónicas de 2,44 por 1,22 metros divididas en el centro, obteniendo 8 mesas de 1,18 x 1,16 metros en su diámetro interior y forradas en polietileno negro de 0,2 mm de espesor. Se utilizarán paneles flotantes de poliestireno expandido de 30 mm de espesor y forrados en polietileno blanco para evitar su absorción de agua. Los paneles se perforarán para instalar 42 plantas por mesa a una densidad de 30,6 plantas por m². Por el grosor de los paneles, la mesa no puede contener más de 180 L, y su contenido es rellenado solo al inicio del ciclo del cultivo, obteniendo un consumo progresivo a lo largo de los días. Para las mediciones, solo se considerarán las plantas al centro de la mesa, cosechando una por día a lo largo de un mes, dando un total de 28 plantas por mesa para medir. Debido a la existencia de un solo invernadero para realizar la totalidad de experimentos, los tratamientos se realizaron en diferentes periodos temporales consecutivos. 
 
 Para ello, se cultivarán lechugas (*Lactuca sativa*) del tipo Española cv. Fabietto (Rijk Zwaan) y se utilizará solución Hoagland al 50% como base nutricional aplicada al agua de niebla capturada en la misma zona. El pH se mantendrá entre 5,5 y 6,0 a través de aplicaciones de ácido fosfórico e hidróxido de potasio si fuese necesario. La oxigenación será a partir de una bomba de aire de 4,5 m3 h-1 35 kPa (modelo HT650, Sunsun, China) que estará permanentemente encendida y cuya alimentación eléctrica provendrá de una planta solar perteneciente a la estación experimental.
 
@@ -305,9 +305,9 @@ La base de los datos identificatorios siguió la misma lógica de la planilla da
 | date-week | Semana de producción | Entero | 1-4 (sin NA)|
 | date-calendar | Fecha de cada dato | Fecha formato ISO | Desde 1 mayo 2026 a 28 febrero 2027 (sin NA)|
 | total-plants_pool_n | Total de lechugas disponibles en la mesa para cada fecha | Entero | 15-42 (sin NA) |
-| ns-volume_pool_l | Volumen de agua disponible en la mesa, en litros | Numérico | >= 0 (sin NA) |
+| ns-volume_pool_l | Volumen de agua disponible en la mesa, en litros | Numérico | <= 180 (sin NA) |
 | ph_pool_no-unit | pH de la solución nutritiva | Numérico | 1-14 (sin NA) |
-| ce_pool_ds-m | Conductividad eléctrica de la solución nutritiva, en dS m² | Numérico | >= 0 (sin NA) |
+| ce_pool_ds-m | Conductividad eléctrica de la solución nutritiva, en dS m⁻² | Numérico | >= 0 (sin NA) |
 
 - Se debe considerar que se asumió que por cada día se cosechaba una lechuga de cada mesa, por lo que se agregó la columna "total-plants_pool_n" que identifica cuántas lechugas van quedando con el paso de los días. Cada mesa iniciaba con 42 lechugas y luego de 28 días de producción terminaba con 15 plantas.
 
