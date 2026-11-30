@@ -369,3 +369,33 @@ ggsave(
   height = 9,
   units = "in"
 )
+
+
+# 10. Comparación porcentual de la WUE entre tratamientos
+
+# 10.1 Cálculo de las diferencias porcentuales
+
+wue_comparacion <- wue_resumen %>%
+  select(season, treatment, metrica, promedio) %>%
+  pivot_wider(
+    names_from = treatment,
+    values_from = promedio,
+    names_prefix = "T"
+  ) %>%
+  mutate(
+    diferencia_porcentual = ((T2 - T1) / T1) * 100
+  )
+
+print(wue_comparacion, width = Inf)
+
+# Independientemente de la métrica de biomasa utilizada,
+# el tratamiento 2 presentó una mayor WUE gravimétrica
+# en ambas temporadas.
+
+# En invierno, la WUE del tratamiento 2 fue entre
+# un 37,4 y un 38,3 % superior a la del tratamiento 1.
+
+# En verano, esta diferencia fue de entre un 46,3 y un 47,1 %.
+
+# La mayor WUE gravimétrica se obtuvo en verano, tratamiento 2.
+
