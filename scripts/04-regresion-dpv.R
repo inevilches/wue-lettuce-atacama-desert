@@ -55,7 +55,7 @@ diccionario_outside <- tribble(
 
 #diccionario_outside
 
-#view (diccionario_outside)
+view (diccionario_outside)
 
 # 3.2 hobo-inside
 
