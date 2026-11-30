@@ -392,10 +392,39 @@ print(wue_comparacion, width = Inf)
 # el tratamiento 2 presentó una mayor WUE gravimétrica
 # en ambas temporadas.
 
-# En invierno, la WUE del tratamiento 2 fue entre
+# En invierno, el promedio de la WUE del tratamiento 2 fue entre
 # un 37,4 y un 38,3 % superior a la del tratamiento 1.
 
 # En verano, esta diferencia fue de entre un 46,3 y un 47,1 %.
 
 # La mayor WUE gravimétrica se obtuvo en verano, tratamiento 2.
 
+# 11. Crear fórmula WUE para el README
+
+# 11.1 Crear la imagen
+
+library(ggplot2)
+
+formula_wue <- ggplot() +
+  annotate(
+    "text",
+    x = 0,
+    y = 0,
+    label = 'WUE == frac("Biomasa (g)", "Consumo hídrico (L)")',
+    parse = TRUE,
+    size = 7
+  ) +
+  theme_void()
+
+formula_wue
+
+# 11.2 Guardar la imagen
+
+ggsave(
+  "images/10-formula-wue.png",
+  plot = formula_wue,
+  width = 5,
+  height = 1.2,
+  dpi = 300,
+  bg = "transparent"
+)
