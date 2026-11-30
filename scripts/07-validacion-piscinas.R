@@ -88,7 +88,7 @@ diccionario_piscinas
 
 validar_piscinas <- function(datos) {
 
-  # Identificación de los registros
+# Identificación de los registros
 
   pool_ok <- all(datos$pool %in% 1:8)
 
@@ -102,18 +102,18 @@ validar_piscinas <- function(datos) {
 
   fechas_ok <- !anyNA(datos$`date-calendar`)
 
-  # Validación del número de plantas
+# Validación del número de plantas
 
   plantas_ok <- all(datos$`total-plants_pool_n` %in% 15:42)
 
-  # Validación del volumen de solución nutritiva
+# Validación del volumen de solución nutritiva
 
   volumen_ok <- all(
     datos$`ns-volume_pool_l` >= 0 &
       datos$`ns-volume_pool_l` <= 180
   )
 
-  # Resultados de la validación
+# Resultados de la validación
 
   marca <- function(x) ifelse(isTRUE(x), "OK", "FALLA")
 
@@ -132,8 +132,9 @@ validar_piscinas <- function(datos) {
 validar_piscinas(piscinas)
 
 # Hay Falla en el volumen de la solución nutritiva.
-# Como la piscina se llena solo al inicio de la temporada, esperamos volúmenes descendentes diarios.
-# Revisaremos que los valores de volumen sigan esta lógica:
+# Como la piscina se llena solo al inicio de cada ciclo, sin reposiciones,
+# esperamos volúmenes descendentes diarios.
+# Revisaremos que los valores de volumen sigan esta lógica.
 
 # 4.2 Validación de cantidad de registros,
 # identificadores únicos y ausencia de duplicados
@@ -159,6 +160,8 @@ validar_registros <- function(datos) {
 
 validar_registros(piscinas)
 
+#Todo Ok.
+
 # 4.3 Revisión descriptiva de las variables
 
 piscinas %>%
@@ -169,6 +172,10 @@ piscinas %>%
   summary() %>%
   print()
 
+# Vemos que el máximo de volumen en una piscina es 1.486,5.
+# Relacionado a la Falla anterior.
+# Solo arreglamos esto, pues es lo único anómalo.
+# Revisamos que los volúmenes desciendan diariamente:
 
 # 4.4 Validación de la evolución temporal del volumen
 
@@ -330,7 +337,7 @@ print(!anyNA(piscinas_validadas$`ns-volume_pool_l`))
 #   Disminución diaria de una (1) planta.
 #   Número de plantas coherente con el DAT correspondiente.
 
-# Validación de la evolución temporal de las piscinas
+# 4.8.3 Validación de la evolución temporal de las piscinas
 
 validacion_temporal <- piscinas_validadas %>%
   group_by(season, treatment, rep, pool) %>%
