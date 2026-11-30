@@ -239,26 +239,26 @@ Para mi análisis de Eficiencia en el Uso del Agua, necesitaba los siguientes da
 ### :leafy_green: data-raw-lettuce
 Como base, partí con una planilla excel donde yo asigné las columnas y la base de los datos de identificación:
 
-| Nombre columna | Significado | Valores |
-|---|---|---|
-| # | ID de cada entrada, en número | 1-1792 |
-| ID | ID de cada entrada, en letras | a-bpx |
-| pool | Número de la piscina de producción | 1-8 |
-| season | Temporada de producción | winter - summer |
-| treatment | Tratamiento ambiental del invernadero | 1 y 2 |
-| rep | Repetición por tratamiento y temporada | 1 y 2 |
-| date-dat | Día después de trasplante | 1-28 |
-| date-week | Semana de producción | 1-4 |
-| date-calendar | Fecha del calendario | Desde 1 mayo 2026 a 28 febrero 2027 |
-| lettuce-number-id | ID para cada lechuga. Indica season-pool.datedat-treatment-rep |  Ej: inv-1.1-T1R1|
-| fresh-weight_root_g | Peso fresco raíz | Indicado en el prompt |
-| dry-weight_root_g | Peso seco raíz | Indicado en el prompt |
-| fresh-weight_leaves_g | Peso fresco hojas | Indicado en el prompt |
-| dry-weight_leaves_g | Peso seco hojas | Indicado en el prompt |
-| leaf-area_leaves_cm2 | Área de las hojas | Indicado en el prompt |
-| A_leaves_umol-m2-s1 | Fotosíntesis neta (umol Co2 m-2 s-1) | Indicado en el prompt |
-| E_leaves_umol-m2-s1 | Transpiración (umol H20 m-2 s-1) | Indicado en el prompt |
-| gs_leaves_umol-m2-s1 | Conductancia estomática (umol H2O m-2 s-1) | Indicado en el prompt |
+| Variable | Significado | Tipo | Valores admitidos |
+|---|---|---|---|
+| # | ID de cada entrada, en número | Entero | 1-1792, sin duplicados (sin NA)|
+| id | ID de cada entrada, en letras | Texto | a-bpx, sin duplicados (sin NA)|
+| pool | Número de la piscina de producción | Entero | 1-8 (sin NA)|
+| season | Temporada de producción | Categórica | winter - summer (sin NA)|
+| treatment | Tratamiento ambiental del invernadero | Entero | 1 y 2 (sin NA)|
+| rep | Repetición por tratamiento y temporada | Entero | 1 y 2 (sin NA)|
+| date-dat | Día después de trasplante | Entero | 1-28 (sin NA)|
+| date-week | Semana de producción | Entero | 1-4 (sin NA)|
+| date-calendar | Fecha de cada dato | Fecha formato ISO | Desde 1 mayo 2026 a 28 febrero 2027 (sin NA)|
+| lettuce-number-id | ID de cada planta. Indica season-pool.datedat-treatment-rep | Texto | Ej: inv-1.1-T1R1 (sin NA)|
+| fresh-weight_root_g | Peso fresco raíz, en gramos | Numérica | >0 (sin NA)|
+| dry-weight_root_g | Peso seco raíz, en gramos | Numérica | >0 (sin NA)|
+| fresh-weight_leaves_g | Peso fresco hojas, en gramos | Numérica | >0 (sin NA)|
+| dry-weight_leaves_g | Peso seco hojas, en gramos | Numérica | >0 (sin NA)|
+| leaf-area_leaves_cm2 | Área de las hojas, en cm² | Numérica | >0 (sin NA)|
+| A_leaves_umol-m2-s1 | Fotosíntesis neta, en µmol CO₂ m⁻² s⁻¹ | Numérica | >0 (sin NA)|
+| E_leaves_umol-m2-s1 | Transpiración, en µmol H₂O m⁻² s⁻¹ | Numérica | >0 (sin NA)|
+| gs_leaves_umol-m2-s1 | Conductancia estomática, en µmol H₂O m⁻² s⁻¹ | Numérica | >0 (sin NA)|
 
 **Para los datos "Indicado en el prompt", esto fue lo indicado a Chat GPT:**
 
@@ -293,21 +293,21 @@ Como base, partí con una planilla excel donde yo asigné las columnas y la base
 ### :droplet: data-raw-pool
 La base de los datos identificatorios siguió la misma lógica de la planilla data-raw-lechugas, solo con nuevos datos que eran exclusivos para el agua. 
 
-| Nombre columna | Significado | Valores |
-|---|---|---|
-| # | ID de cada entrada, en número | 1-1792 |
-| ID | ID de cada entrada, en letras | a-bpx |
-| pool | Número de la piscina de producción | 1-8 |
-| season | Temporada de producción | winter - summer |
-| treatment | Tratamiento ambiental del invernadero | 1 y 2 |
-| rep | Repetición por tratamiento y temporada | 1 y 2 |
-| date-dat | Día después de trasplante | 1-28 |
-| date-week | Semana de producción | 1-4 |
-| date-calendar | Fecha del calendario | Desde 1 mayo 2026 a 28 febrero 2027 |
-| total-plants_pool_n | Total de lechugas disponibles en la mesa para cada fecha | 42-15|
-| ns-volume_pool_l | Volumen de agua disponible en la mesa | Indicado en el prompt |
-| ph_pool_no-unit | pH de la solución nutritiva | Indicado en el prompt |
-| ce_pool_ds-m | Conductividad eléctrica de la solución nutritiva | Indicado en el prompt |
+| Variable | Significado | Tipo | Valores admitidos |
+|---|---|---|---|
+| # | ID de cada entrada, en número | Entero | 1-1792, sin duplicados (sin NA)|
+| id | ID de cada entrada, en letras | Texto | a-bpx, sin duplicados (sin NA)|
+| pool | Número de la piscina de producción | Entero | 1-8 (sin NA)|
+| season | Temporada de producción | Categórica | winter - summer (sin NA)|
+| treatment | Tratamiento ambiental del invernadero | Entero | 1 y 2 (sin NA)|
+| rep | Repetición por tratamiento y temporada | Entero | 1 y 2 (sin NA)|
+| date-dat | Día después de trasplante | Entero | 1-28 (sin NA)|
+| date-week | Semana de producción | Entero | 1-4 (sin NA)|
+| date-calendar | Fecha de cada dato | Fecha formato ISO | Desde 1 mayo 2026 a 28 febrero 2027 (sin NA)|
+| total-plants_pool_n | Total de lechugas disponibles en la mesa para cada fecha | Entero | 15-42 (sin NA) |
+| ns-volume_pool_l | Volumen de agua disponible en la mesa, en litros | Numérico | >= 0 (sin NA) |
+| ph_pool_no-unit | pH de la solución nutritiva | Numérico | 1-14 (sin NA) |
+| ce_pool_ds-m | Conductividad eléctrica de la solución nutritiva, en dS m² | Numérico | >= 0 (sin NA) |
 
 - Se debe considerar que se asumió que por cada día se cosechaba una lechuga de cada mesa, por lo que se agregó la columna "total-plants_pool_n" que identifica cuántas lechugas van quedando con el paso de los días. Cada mesa iniciaba con 42 lechugas y luego de 28 días de producción terminaba con 15 plantas.
 
@@ -348,14 +348,14 @@ La base de los datos identificatorios siguió la misma lógica de la planilla da
 
 Como base, las columnas de la planilla excel son las siguientes (los datos cambiaron a hobo_in o hobo_out dependiendo de si los datos meteorológicos son medidos dentro o fuera del invernadero):
 
-| Nombre columna | Significado | Valores admitidos|
-|---|---|---|
-| ID | ID de cada entrada | 1 - 43776, sin duplicados (sin NA) |
-| date_hobo-in_iso / date_hobo-out_iso| Fecha de cada dato formato ISO | Desde mayo 2026 a febrero 2027 (sin NA) |
-| time_hobo-in_HHmmss / time_hobo-out_HHmmss| Hora de cada dato | 00:00:00 a 23:50:00, cada 10 minutos (sin NA) |
-| radiation_hobo-in_umol-m2-s1 / radiation_hobo-out_umol-m2-s1 | Dato de sensor de radiación PAR | 0 - 2200 (sin NA) |
-| temperature_hobo-in_C / temperature_hobo-out_C | Dato de sensor de temperatura | 0 - 50 (sin NA) |
-| hr_hobo-in_% / hr_hobo-out_% | Dato de sensor de humedad relativa | 1 - 100 (sin NA) |
+| Variable | Significado | Tipo | Valores admitidos|
+|---|---|---|---|
+| id | ID de cada entrada | Entero | 1 - 43776, sin duplicados (sin NA) |
+| date_hobo-in_iso / date_hobo-out_iso| Fecha de cada dato | Fecha formato ISO | Desde mayo 2026 a febrero 2027 (sin NA) |
+| time_hobo-in_hhmmss / time_hobo-out_hhmmss| Hora de cada dato | Hora en formato HHmmss | 00:00:00 a 23:50:00, cada 10 minutos (sin NA) |
+| radiation_hobo-in_umol-m2-s1 / radiation_hobo-out_umol-m2-s1 | Dato de sensor de radiación PAR, en µmol m⁻² s⁻¹| Numérica | 0 - 2200 (sin NA) |
+| temperature_hobo-in_c / temperature_hobo-out_c | Dato de sensor de temperatura, en °C| Numérica | 0 - 50 (sin NA) |
+| hr_hobo-in_% / hr_hobo-out_% | Dato de sensor de humedad relativa, en % | Numérica | 1 - 100 (sin NA) |
 
 **Para los datos "Indicado en el prompt", esto fue lo indicado a Chat GPT:**
 
