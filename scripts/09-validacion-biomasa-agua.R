@@ -3,8 +3,12 @@
 # Validación de la correspondencia entre las bases de datos de lechugas y piscinas,
 # cálculo del consumo diario y acumulado de agua por planta e
 # integración de los datos de biomasa y consumo de agua para los análisis de WUE gravimétrica.
-# Usa lo realizado en scripts 07 y 08.
-# Este script se usará para script 10 y 12.
+# Usa lo realizado en scripts:
+#07-validacion-lechugas.R
+#08-validacion-piscinas.R
+# Se usa en scripts:
+#10-grafico-wue-gravimetrica.R
+#12-.R
 
 # 1. Cargar librerías
 
