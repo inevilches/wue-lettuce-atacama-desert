@@ -1,6 +1,6 @@
 
 #06-boxplot-dli-inside.R
-# Evaluación la Integral Diaria de Luz (DLI) al interior del invernadero y
+# Evaluación de la Integral Diaria de Luz (DLI) al interior del invernadero y
 # comparación de su distribución entre temporadas y tratamientos
 # mediante diagramas de caja.
 # Usa validación de script 03-validacion-ambiental.R
