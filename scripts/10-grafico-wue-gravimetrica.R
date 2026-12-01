@@ -3,6 +3,8 @@
 # Cálculo y comparación de la Eficiencia del Uso del Agua
 # gravimétrica a los 28 días después de trasplante,
 # según temporada y tratamiento.
+# Usa lo realizado en script:
+#09-validacion-biomasa-agua.R
 
 # 1. Instalar paquetes y cargar librerías
 
