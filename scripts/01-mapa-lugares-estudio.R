@@ -1,19 +1,26 @@
 
-#Creación de un mapa de las localidades de estudio del Fondecyt 13220028
+#01-mapa-lugares-estudio.R
+# Creación de un mapa de las localidades de estudio del Fondecyt 13220028.
+# Obtendremos un mapa en zoom con las localidades y ubicación de los invernaderos y
+# en una esquina un mapa pequeño de todo Chile indicando la zona bajo el zoom.
 
-# Instalar paquetes para crear mapa y personalizarlo + cargar librerias
+# 1. Instalar paquetes para crear mapa y personalizarlo + cargar librerias
 
-install.packages(c("sf", "rnaturalearth",
-                   "rnaturalearthdata", "ggimage", "pak", "ggrepel", "ggspatial", "patchwork"))
+# 1.1 Instalar paquetes
 
-install.packages(
-  "rnaturalearthhires",
-  repos = c(
-    "https://ropensci.r-universe.dev",
-    "https://cloud.r-project.org"
-  ),
-  type = "binary"
-)
+#install.packages(c("sf", "rnaturalearth",
+#                   "rnaturalearthdata", "ggimage", "pak", "ggrepel", "ggspatial", "patchwork"))
+
+#install.packages(
+#  "rnaturalearthhires",
+#  repos = c(
+#    "https://ropensci.r-universe.dev",
+#    "https://cloud.r-project.org"
+#  ),
+#  type = "binary"
+#)
+
+# 1.2 Cargar librerías
 
 library(tidyverse)
 library(sf)
@@ -23,7 +30,7 @@ library(ggimage)
 library(ggspatial)
 library(patchwork)
 
-# Tabla ubicaciones localidades
+# 2. Crear tabla ubicaciones localidades
 
 sites <- tribble(
   ~location,       ~longitude, ~latitude,   ~altitude, ~type,
@@ -34,7 +41,9 @@ sites <- tribble(
   "Copiapó",       -70.333000, -27.366000,   383,  "City"
 )
 
-# Crear mapa principal: límites geográficos
+# 3. Crear mapa
+
+# 3.1.1 Mapa principal: límites geográficos
 
 paises <- ne_countries(
   scale = "medium",
@@ -46,7 +55,7 @@ regiones <- ne_states(
   returnclass = "sf"
 )
 
-# Crear mapa principal: mapa grande con localidades
+# 3.1.2 Mapa principal: mapa grande con localidades
 
 mapa_principal <- ggplot() +
   geom_sf(
@@ -132,7 +141,7 @@ mapa_principal <- ggplot() +
 
 mapa_principal
 
-# Crear mapa pequeño: mapa de Chile
+# 3.2 Mapa pequeño: mapa de Chile
 
 mapa_chile <- ggplot() +
   geom_sf(
@@ -170,7 +179,7 @@ mapa_chile <- ggplot() +
 
 mapa_chile
 
-# Superponer ambos mapas: mapa final
+# 3.3 Superponer ambos mapas: mapa final
 
 mapa_final <- mapa_principal +
   inset_element(
@@ -184,7 +193,9 @@ mapa_final <- mapa_principal +
 
 mapa_final
 
-# Guardar el mapa final en .png
+# 4. Exportación mapa final
+
+# Guardar en formato PNG
 
 ggsave(
   filename = "plot/01-mapa-lugares-estudio.png",
@@ -196,7 +207,7 @@ ggsave(
   bg = "white"
 )
 
-# Guardar el mapa final en .pdf
+# Guardar en formato PDF
 
 ggsave(
   filename = "pdf/01-mapa-lugares-estudio.pdf",
@@ -206,3 +217,4 @@ ggsave(
   units = "in",
   bg = "white"
 )
+
