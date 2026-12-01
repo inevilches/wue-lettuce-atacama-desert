@@ -13,10 +13,17 @@ library(tidyverse)
 # 2. Importar datos
 
 niebla <- read_excel(
-  "data/data-bibliografia/data-bibliografia-niebla.xlsx"
+  "data/data-literature-fog.xlsx"
 )
+# Revisamos contenido de la planilla
+
+View(niebla)
+
+# Meses están en inglés. Debemos transformarlos.
 
 # 3. Renombrar columnas y ordenar meses.
+
+# 3.1 Renombrar columnas
 
 names(niebla) <- c(
   "mes",
@@ -26,14 +33,27 @@ names(niebla) <- c(
   "error_falda_verde"
 )
 
+# 3.2 Ordenar meses y traducirlos a español.
+
 niebla$mes <- factor(
   niebla$mes,
   levels = c(
+    "January", "February", "March", "April",
+    "May", "June", "July", "August",
+    "September", "October", "November", "December"
+  ),
+  labels = c(
     "Enero", "Febrero", "Marzo", "Abril",
     "Mayo", "Junio", "Julio", "Agosto",
     "Septiembre", "Octubre", "Noviembre", "Diciembre"
   )
 )
+
+# Comprobación de ausencia de NA en la variable mes luego de la transformación.
+
+!anyNA(niebla$mes)
+
+# No hay NA.
 
 # 4. Transformación tabla niebla de formato ancho a formato largo.
 
@@ -79,8 +99,8 @@ grafico_niebla_comparativo <- ggplot(
   ) +
   scale_fill_manual(
     values = c(
-      "Alto Patache" = "#477D91",
-      "Falda Verde" = "#77936B"
+      "Alto Patache" = "#0D0887",
+      "Falda Verde" = "#F0F921"
     )
   ) +
   scale_y_continuous(
