@@ -18,44 +18,12 @@
 >
 > El README, las figuras y los scripts están en español ya que la investigación se realizó en Chile, pero las carpetas y la estructura general están en inglés para un entendimiento general abierto a investigadores internacionales en colaboración. 
 
+# 1. Contexto y análisis del caso de estudio
 
 ## :book: Resumen
 El Desierto de Atacama, si bien es el lugar más árido del planeta, cuenta con un recurso que podría cambiar la agricultura de esta zona: la niebla costera. 
 
 A partir de los resultados del proyecto Fondecyt 13220028 (2023-2025), donde se identificó la factibilidad de realizar cultivos hidropónicos con agua de niebla en Iquique y Chañaral, se propone estudiar cómo aumentar la eficiencia en el uso del agua para producir con este recurso en invernaderos localizados en la costa del Desierto de Atacama, donde confluyen condiciones de alta radiación y aridez. 
-
-
-## :file_folder: Estructura del repositorio
-```
-wue-lettuce-atacama-desert
-├── README.md
-├── data/
-│   └── data-raw/
-      └── data-raw-hobo-inside.xlsx
-      └── data-raw-hobo-outside.xlsx
-      └── data-raw-lettuce.xlsx
-      └── data-raw-pool.xlsx
-│   └── data-literature/
-      └── data-literature-food-insecurity.xlsx
-      └── data-literature-fog.xlsx
-      └── data-literature-pib-sap.xlsx
-      └── data-literature-precipitation.xlsx
-├── scripts/
-    ├── 01-plot-fog-comparative.R
-    ├── 02-plot-growth-curve-lettuce.R
-    └── 03-*(tbb)*
-└── plots/
-    ├── 01-plot-fog-comparative.png
-    ├── 02-plot-growth-curve-lettuce.png
-    └── 03-*(tbb)*
-└── images-/
-    ├── 01-shelf-jumbo-santiago1
-    ├── 02-shelf-jumbo-santiago2
-    └── 03-fogcollector-chañaral
-    └── 04-
-    └── 05-*(tbb)*
-
-```
 
 ## :desert: ¿Por qué es importante producir en el desierto?
 
@@ -258,10 +226,44 @@ Respondiendo la pregunta 3:
 - Albornoz, F.; del Río, C.; Carter, V.; Escobar, R.; Vásquez, L. (2023). Fog Water Collection for Local Greenhouse Vegetable Production in the Atacama Desert. Sustainability, 15, 15720. https://doi.org/10.3390/su152215720
 - Yáñez, R., Navea, J., & Jara, B. (2023). Inseguridad alimentaria en Chile: una perspectiva multidimensional. https://rimisp.org/inseguridad-alimentaria-en-chile-una-perspectiva-multidimensional/
 
+# 2. Documentación técnica del repositorio
+
 ## :robot: Prompt Chat GPT
 
 Para crear la base de datos sintética se utilizó Chat GPT. El prompt completo, incluidos los nombres de las columnas y valores admitidos, se encuentra aquí: 
 [Prompt para la simulación de datos](prompt-datos-simulados.md)
+
+## :file_folder: Estructura del repositorio
+```
+wue-lettuce-atacama-desert
+├── README.md
+├── data/
+│   └── data-raw/
+      └── data-raw-hobo-inside.xlsx
+      └── data-raw-hobo-outside.xlsx
+      └── data-raw-lettuce.xlsx
+      └── data-raw-pool.xlsx
+│   └── data-literature/
+      └── data-literature-food-insecurity.xlsx
+      └── data-literature-fog.xlsx
+      └── data-literature-pib-sap.xlsx
+      └── data-literature-precipitation.xlsx
+├── scripts/
+    ├── 01-plot-fog-comparative.R
+    ├── 02-plot-growth-curve-lettuce.R
+    └── 03-*(tbb)*
+└── plots/
+    ├── 01-plot-fog-comparative.png
+    ├── 02-plot-growth-curve-lettuce.png
+    └── 03-*(tbb)*
+└── images-/
+    ├── 01-shelf-jumbo-santiago1
+    ├── 02-shelf-jumbo-santiago2
+    └── 03-fogcollector-chañaral
+    └── 04-
+    └── 05-*(tbb)*
+
+```
 
 ## :robot: Diccionarios
 
