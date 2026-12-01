@@ -99,8 +99,8 @@ grafico_niebla_comparativo <- ggplot(
   ) +
   scale_fill_manual(
     values = c(
-      "Alto Patache" = "#477D91",
-      "Falda Verde" = "#CC79A7"
+      "Alto Patache" = "#56B4E9",
+      "Falda Verde" = "#F0F921"
     )
   ) +
   scale_y_continuous(
@@ -108,21 +108,25 @@ grafico_niebla_comparativo <- ggplot(
     expand = expansion(mult = c(0, 0.05))
   ) +
   labs(
-    title = "Captación diaria de agua de niebla por localidad",
-    x = "Mes",
+    title = NULL,
+    x = NULL,
     y = expression("Captación promedio (L " * m^{-2} * " " * day^{-1} * ")"),
     fill = "Localidad"
   ) +
   theme_classic() +
   theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    axis.title = element_text(face = "bold"),
-    plot.title = element_text(
-      face = "bold",
-      size = 14,
-      hjust = 0.5
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1,
+      size = 14
     ),
-    legend.position = "bottom"
+    axis.text.y = element_text(size = 14),
+    axis.title.x = element_text(size = 14, face = "bold"),
+    axis.title.y = element_text(size = 16, face = "bold"),
+    legend.position = "bottom",
+    legend.title = element_text(size = 14),
+    legend.text = element_text(size = 15)
+
   )
 
 grafico_niebla_comparativo
