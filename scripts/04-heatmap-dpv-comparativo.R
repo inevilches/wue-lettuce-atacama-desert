@@ -48,8 +48,6 @@ dpv_outside <- hobo_outside %>%
 
 summary(dpv_outside$dpv)
 
-#View(dpv_outside)
-
 # No hay NA y todos los valores son mayores a 0:
 
 all(dpv_outside$dpv >= 0, na.rm = FALSE)
@@ -67,8 +65,6 @@ dpv_inside <- hobo_inside %>%
   )
 
 summary(dpv_inside$dpv)
-
-#view(dpv_inside)
 
 # No hay NA y todos los valores son mayores a 0:
 
@@ -90,8 +86,8 @@ dpv_outside_prom_meshora <- dpv_outside %>%
     .groups = "drop"
   )
 
-glimpse(dpv_outside_prom_meshora)
-#view(dpv_outside_prom_meshora)
+summary(dpv_outside_prom_meshora)
+
 
 # 4.2 dpv-inside
 
@@ -106,8 +102,7 @@ dpv_inside_prom_meshora <- dpv_inside %>%
     .groups = "drop"
   )
 
-glimpse(dpv_inside_prom_meshora)
-#View(dpv_inside_prom_meshora)
+summary(dpv_inside_prom_meshora)
 
 # 5. Construcción del mapa de calor comparativo
 
@@ -122,8 +117,6 @@ dpv_comparativo <- bind_rows(
 )
 
 glimpse(dpv_comparativo)
-
-#view(dpv_comparativo)
 
 # 5.2 Orden de los ambientes para la visualización del heatmap.
 
