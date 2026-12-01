@@ -6,9 +6,9 @@
 # Usa lo realizado en scripts:
 #07-validacion-lechugas.R
 #08-validacion-piscinas.R
-# Se usa en scripts:
+# Se usa en script:
 #10-grafico-wue-gravimetrica.R
-#12-.R
+
 
 # 1. Cargar librerías
 
