@@ -253,3 +253,11 @@ validar_registros(
 
 # Los datos pueden ser utilizados para los posteriores
 # análisis de DPV y DLI.
+
+# 6. Creación de figuras intermedias vacías.
+# Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
+# se crea un documento con la numeración del script anterior a este que no
+# tiene figura en esas carpetas.
+
+file.create("plot/03-sin-figura.txt")
+file.create("pdf/03-sin-figura.txt")
