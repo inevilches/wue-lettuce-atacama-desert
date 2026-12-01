@@ -82,8 +82,8 @@ Las siguientes fotografías muestran cómo funciona el invernadero y cómo se ve
 </table>
 
 
-A continuación es posible observar los sitios de estudios y la cantidad de agua captada a partir de la niebla en dichas localidades. La cantidad de agua captada se mide en litros por m² de malla. 
-El mapa de las localidades y de los litros de agua de niebla colectados se obtuvieron de Albornoz et al. (2023). 
+A continuación es posible observar los sitios de estudios y la cantidad de agua captada a partir de la niebla en dichas localidades. La cantidad de agua captada se mide en litros por m² de malla de atrapaniebla. 
+El mapa de las localidades y dos datos de captura de agua de niebla se obtuvo de Albornoz et al. (2023). 
 
 <h3 align="center">Ubicación invernaderos del estudio y captación diaria de agua de niebla por localidad</h3>
 
@@ -118,17 +118,29 @@ Buscamos aumentar la Eficiencia del Uso del Agua (WUE en inglés) en produccione
 
 El experimento se realizó en la Estación Atacama de la Pontificia Universidad Católica de Chile, ubicada a 70 km al sur de Iquique, región de Tarapacá, coordenadas -20.819647°; -70.154947° en la localidad de Alto Patache. La estación se encuentra a 4 km de la costa a 800 m.s.n.m., sobre el farellón costero, con una clasificación de clima Koppen BWh, desierto cálido (Beck et al., 2018). 
 
-La cubierta del invernadero es de policarbonato celular color cristal con filtro UV, su orientación es noreste-suroeste, con vientos sur y suroeste predominantes. Dentro del invernadero se utilizarán 4 piscinas hidropónicas de 2,44 por 1,22 metros divididas en el centro, obteniendo 8 mesas de 1,18 x 1,16 metros en su diámetro interior y forradas en polietileno negro de 0,2 mm de espesor. Se utilizarán paneles flotantes de poliestireno expandido de 30 mm de espesor y forrados en polietileno blanco para evitar su absorción de agua. Los paneles se perforarán para instalar 42 plantas por mesa a una densidad de 30,6 plantas por m². Por el grosor de los paneles, la mesa no puede contener más de 180 L, y su contenido es rellenado solo al inicio del ciclo del cultivo, obteniendo un consumo progresivo a lo largo de los días. Para las mediciones, solo se considerarán las plantas al centro de la mesa, cosechando una por día a lo largo de un mes, dando un total de 28 plantas por mesa para medir. Debido a la existencia de un solo invernadero para realizar la totalidad de experimentos, los tratamientos se realizaron en diferentes periodos temporales consecutivos. 
+La cubierta del invernadero es de policarbonato celular color cristal con filtro UV, su orientación es noreste-suroeste, con vientos sur y suroeste predominantes. Dentro del invernadero se utilizaron 4 piscinas hidropónicas de 2,44 por 1,22 metros divididas en el centro, obteniendo 8 mesas de 1,18 x 1,16 metros en su diámetro interior y forradas en polietileno negro de 0,2 mm de espesor. Se utilizaron paneles flotantes de poliestireno expandido de 30 mm de espesor y forrados en polietileno blanco para evitar su absorción de agua. Los paneles se perforaron para instalar 42 plantas por mesa a una densidad de 30,6 plantas por m². Por el grosor de los paneles, la mesa no puede contener más de 180 L, y su contenido fue rellenado solo al inicio del ciclo del cultivo, obteniendo un consumo progresivo a lo largo de los días. Para las mediciones, solo se consideraron las plantas al centro de la mesa, cosechando una por día a lo largo de un mes, dando un total de 28 plantas por mesa para medir. Debido a la existencia de un solo invernadero para realizar la totalidad de experimentos, los tratamientos se realizaron en diferentes periodos temporales consecutivos. 
 
-Para ello, se cultivarán lechugas (*Lactuca sativa*) del tipo Española cv. Fabietto (Rijk Zwaan) y se utilizará solución Hoagland al 50% como base nutricional aplicada al agua de niebla capturada en la misma zona. El pH se mantendrá entre 5,5 y 6,0 a través de aplicaciones de ácido fosfórico e hidróxido de potasio si fuese necesario. La oxigenación será a partir de una bomba de aire de 4,5 m3 h-1 35 kPa (modelo HT650, Sunsun, China) que estará permanentemente encendida y cuya alimentación eléctrica provendrá de una planta solar perteneciente a la estación experimental.
+Para ello, se cultivaron lechugas (*Lactuca sativa*) del tipo Española cv. Fabietto (Rijk Zwaan) y se utilizó solución Hoagland al 50% como base nutricional aplicada al agua de niebla capturada en la misma zona. El pH se mantuvo entre 5,5 y 6,0 a través de aplicaciones de ácido fosfórico e hidróxido de potasio. La oxigenación fue a partir de una bomba de aire de 4,5 m3 h-1 35 kPa (modelo HT650, Sunsun, China) que estuvo permanentemente encendida y cuya alimentación eléctrica provino de una planta solar perteneciente a la estación experimental.
 
-Las temporadas utilizadas fueron dos: invierno y verano, con dos ciclos productivos para cada época (dos repeticiones). Los tratamientos ambientales también fueron dos: T1 y T2, modificando solo las condiciones ambientales al interior del invernadero de forma pasiva (apertura de ventanas laterales, uso de malla sombreadora) sin dispositivos que modifiquen el ambiente de forma activa como enfriadores, mist, etc. El resto de las condiciones del cultivo se mantuvieron iguales: nutrición, tratamientos fitosanitarios, variedades de las plantas, oxigenación del agua, mantención del pH y la conductividad eléctrica.
+Las temporadas utilizadas fueron dos: invierno y verano, con dos ciclos productivos para cada época (dos repeticiones). Los tratamientos ambientales también fueron dos: T1 y T2, modificando solo las condiciones ambientales al interior del invernadero de forma pasiva (apertura de ventanas laterales, uso de malla sombreadora) sin dispositivos que modificaran el ambiente de forma activa como enfriadores, mist, etc. El resto de las condiciones del cultivo se mantuvieron iguales: nutrición, tratamientos fitosanitarios, variedades de las plantas, oxigenación del agua, mantención del pH y la conductividad eléctrica.
+
+<div align="center">
+
+| Tratamientos | Temporadas | Meses | 
+|---|---|---|
+| T1  | invierno | mayo y junio 2026 | 
+| T2  | invierno | julio y agosto 2026 | 
+| Periodo sin tratamientos  | -- | septiembre y octubre 2026 | 
+| T1  | verano | noviembre y diciembre 2026 | 
+| T2  | verano | enero y febrero 2027 | 
+
+</div>
 
 ## :microscope: Resultados
 
 ***1. ¿Qué tratamiento modifica el ambiente del interior del invernadero a una situación favorable para aumentar la Eficiencia en el Uso del Agua y de qué forma?***
 
-Analizaremos el ambiente de invernadero al que estuvieron expuestas las plantas en las combinaciones de temporada y tratamientos considerando temperatura, humedad relativa, radiación PAR y horas de luz.
+Analizaremos el ambiente de invernadero al que estuvieron expuestas las plantas en las combinaciones de temporada y tratamientos considerando temperatura, humedad relativa, radiación PAR y horas de luz. Debemos tener en cuenta que, de forma general, la Eficiencia en el Uso del Agua (WUE) está referida a la cantidad de biomasa producida por litro de agua. Una situación favorable para aumentar la WUE puede darse debido a un aumento en la biomasa producida o a una reducción en la cantidad de agua utilizada para la misma cantidad de biomasa.
 
 ### :thermometer: Ambiente de invernadero: DPV
 
