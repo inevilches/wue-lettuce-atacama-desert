@@ -208,17 +208,13 @@ Al considerar en conjunto los resultados de DPV y DLI, podemos observar que dura
 ### Eficiencia del Uso del Agua a los 28 días de trasplante
 Respondiendo la pregunta 1: 
 
-*¿Qué ambiente permite producir la mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?*
+***¿Qué ambiente permite producir la mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?***
 
 Esta pregunta nos invita a calcular la Eficiencia del Uso del Agua gravimétrica (WUE gravimétrica), analizando en qué ambiente obtuvimos una mayor cantidad de gramos de lechuga por litro de agua. Antes de mostrar los resultados, es necesario aclarar que la WUE gravimétrica puede calcularse de muchas formas distintas. La fórmula general para el WUE es:
-
 
 <p align="center">
   <img src="images/10-formula-wue.png" width="350" alt="Fórmula WUE">
 </p>
-
-
-
 
 En la literatura se suelen omitir los detalles del cálculo, por lo que se dificulta la comparación de estos valores entre distintos estudios. Así, en este experimento, la WUE gravimétrica se calculó de 4 formas distintas:
 
@@ -231,6 +227,8 @@ En la literatura se suelen omitir los detalles del cálculo, por lo que se dific
 
 Para el consumo hídrico, solo se consideró el consumo de solución nutritiva durante un ciclo de cultivo correspondiente a 28 días, calculado como la suma de los litros de solución nutritiva consumidos a diario por la mesa completa. En ese periodo, la solución nutritiva de la piscina no fue rellenada ni renovada. No se consideró el agua de la limpieza inicial ni final, ni tampoco se diferenciaron los consumos por evaporación de los consumos de transpiración.
 
+<h3 align="center">Cálculo WUE lechugas con peso fresco y seco</h3>
+
 <table>
     </td>
     <td width="35%">
@@ -241,7 +239,7 @@ Para el consumo hídrico, solo se consideró el consumo de solución nutritiva d
   </tr>
 </table>
 
-En la figura, podemos observar que en todos los casos las plantas producidas bajo el ambiente del tratamiento 2 (T2) presentan una mayor WUE gravimétrica, es decir, se produjeron más gramos por litro de agua, obteniendo una mayor Eficiencia en el Uso del Agua.
+En la figura, podemos observar que en todos los casos las plantas producidas bajo el ambiente del tratamiento 2 (T2) presentan una mayor WUE gravimétrica, es decir, se produjeron más gramos por litro de agua, obteniendo una mayor Eficiencia en el Uso del Agua. En invierno, el promedio de la WUE del tratamiento 2 fue entre un 37,4 y un 38,3% superior a la del tratamiento 1, mientras que en verano, esta diferencia fue de entre un 46,3 y un 47,1 %. 
 
 ### Comparación Eficiencia del Uso del Agua gravimétrica y fisiológica
 Respondiendo la pregunta 2: 
