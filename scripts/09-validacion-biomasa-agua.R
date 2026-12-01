@@ -40,8 +40,8 @@ print(nrow(piscinas_validadas))
 
 #Recordar que anteriormente hicimos esto con los scripts:
 
-# 06-validacion-lechugas.R: Excluimos 14 valores anómalos.
-# 07-validacion-piscinas.R: Interpolamos 6 valores anómalos.
+# 07-validacion-lechugas.R: Excluimos 14 valores anómalos.
+# 08-validacion-piscinas.R: Interpolamos 6 valores anómalos.
 
 # 3. Validación de correspondencia entre tablas
 
