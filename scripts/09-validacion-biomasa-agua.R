@@ -18,11 +18,11 @@ library(tidyverse)
 
 # 2.1 Validación de los datos de lechugas
 
-source("scripts/06-validacion-lechugas.R")
+source("scripts/07-validacion-lechugas.R")
 
 # 2.2 Validación de los datos de piscinas
 
-source("scripts/07-validacion-piscinas.R")
+source("scripts/08-validacion-piscinas.R")
 
 # 2.3 Comprobación de las bases de datos disponibles:
 
