@@ -211,7 +211,7 @@ En la literatura se suelen omitir los detalles del cálculo, por lo que se dific
 
 Para el consumo hídrico, solo se consideró el consumo de solución nutritiva durante un ciclo de cultivo correspondiente a 28 días, calculado como la suma de los litros de solución nutritiva consumidos a diario por la mesa completa. En ese periodo, la solución nutritiva de la piscina no fue rellenada ni renovada. No se consideró el agua de la limpieza inicial ni final, ni tampoco se diferenciaron los consumos por evaporación de los consumos de transpiración.
 
-<h3 align="center">Cálculo WUE lechugas con peso fresco y seco</h3>
+<h3 align="center">Cálculo WUE gravimétrica lechugas con peso fresco y seco</h3>
 
 <table>
     </td>
@@ -251,8 +251,16 @@ En la planilla correspondiente a las lechugas, podemos observar los siguientes d
 
 Las fórmulas para cada indicador son las siguientes:
 
+
+### WUE instantáneo:
+
 <p align="center">
   <img src="images/11-formula-wue-insta.png" width="45%" alt="WUE instantáneo">
+  </p>
+
+### WUE intrínseco:
+
+  <p align="center">
   <img src="images/12-formula-wue-intri.png" width="45%" alt="WUE intrínseco">
 </p>
 
