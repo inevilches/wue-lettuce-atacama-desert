@@ -329,10 +329,6 @@ El ambiente donde se produce la mayor WUE gravimétrica no es donde se genera la
 
 # 2. Documentación técnica del repositorio
 
-## :robot: Prompt Chat GPT
-
-
-
 ## :file_folder: Estructura del repositorio
 ```
 wue-lettuce-atacama-desert
@@ -430,8 +426,33 @@ Como base, las columnas de la planilla excel son las siguientes (los datos cambi
 | temperature_hobo-in_c / temperature_hobo-out_c | Dato de sensor de temperatura, en °C| Numérica | 0 - 50 (sin NA) |
 | hr_hobo-in_% / hr_hobo-out_% | Dato de sensor de humedad relativa, en % | Numérica | 1 - 100 (sin NA) |
 
+## :package: Reproducibilidad del repositorio
 
+Este proyecto fue desarrollado utilizando R (versión 4.6.1) y RStudio.
 
+Para facilitar la reproducibilidad de los análisis, se utilizó el paquete `renv`, que permite gestionar las dependencias del proyecto y registrar las versiones de los paquetes utilizados en el archivo `renv.lock`.
+
+Para reproducir los análisis:
+
+1. Clonar o descargar el repositorio.
+2. Abrir el proyecto en RStudio haciendo doble clic sobre el archivo [wue-lettuce-atacama-desert.Rproj](wue-lettuce-atacama-desert.Rproj) del repositorio descargado.
+3. Ejecutar en la consola de R:
+
+   ```r
+   renv::restore()
+   ```
+
+4. Comprobar la consistencia del entorno:
+
+   ```r
+   renv::status()
+   ```
+
+5. Ejecutar los scripts de la carpeta `scripts/` siguiendo su orden numérico.
+
+Los gráficos y tablas generados se encuentran en las carpetas `plot/` y `pdf/`.
+
+La biblioteca local de paquetes no se incluye en el repositorio, ya que puede reconstruirse a partir del archivo `renv.lock`.
 
 
 
