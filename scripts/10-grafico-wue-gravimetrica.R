@@ -417,13 +417,13 @@ print(wue_comparacion, width = Inf)
 
 
 
-# 11. Crear fórmula WUE para el README
+# 11. Crear fórmula WUE gravimétrica para el README
 
 # 11.1 Crear la imagen
 
 library(ggplot2)
 
-formula_wue <- ggplot() +
+formula_wue_grav <- ggplot() +
   annotate(
     "text",
     x = 0,
@@ -434,13 +434,13 @@ formula_wue <- ggplot() +
   ) +
   theme_void()
 
-formula_wue
+formula_wue_grav
 
 # 11.2 Guardar la imagen
 
 ggsave(
-  "images/10-formula-wue.png",
-  plot = formula_wue,
+  "images/10-formula-wue-grav.png",
+  plot = formula_wue_grav,
   width = 5,
   height = 1.2,
   dpi = 300,
