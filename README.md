@@ -164,6 +164,7 @@ El déficit de presión de vapor (DPV) nos indica qué tan demandante de agua se
 
 Para analizar cómo los tratamientos dentro del invernadero afectaron el valor del DPV, partimos comparando el valor del DPV al exterior del invernadero en Alto Patache:
 
+<h3 align="center">Déficit de Presión de Vapor invernadero Alto Patache</h3>
 <table>
     </td>
     <td width="35%">
@@ -198,7 +199,7 @@ El Daily Light Integral (DLI) nos indica la cantidad total de fotones fotosinté
 <h3 align="center">Daily Light Integral al interior del invernadero</h3>
 
 <p align="center">
-  <img src="plot/05-boxplot-dli-inside.png"
+  <img src="plot/06-boxplot-dli-inside.png"
        alt="Boxplot DLI interior del invernadero"
        width="70%">
 </p>
@@ -234,7 +235,7 @@ Para el consumo hídrico, solo se consideró el consumo de solución nutritiva d
 <table>
     </td>
     <td width="35%">
-      <img src="plot/09-grafico-wue-gravimetrica.png"
+      <img src="plot/10-grafico-wue-gravimetrica.png"
            alt="WUE gravimétrica"
            width="100%">
     </td>
