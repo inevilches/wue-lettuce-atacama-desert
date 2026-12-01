@@ -2,7 +2,9 @@
 #08-validacion-piscinas.R
 # Validación de la base de datos de lechugas para los análisis de
 # crecimiento y Eficiencia del Uso del Agua gravimétrica.
-# Se usa en scripts 09, 10 y 12.
+# Se usa en scripts:
+#09-validacion-biomasa-agua.R
+
 
 # 1. Cargar librerías
 
@@ -372,6 +374,11 @@ validacion_temporal %>%
   print()
 
 # Todo dio True
+
+# La base de datos original se mantiene sin modificaciones.
+# Los registros validados se encuentran en el objeto
+# piscinas_validadas, que será utilizado para los análisis
+# de consumo de agua y WUE gravimétrica.
 
 # 5. Creación de figuras intermedias vacías.
 # Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
