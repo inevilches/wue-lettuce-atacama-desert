@@ -204,7 +204,7 @@ heatmap_dpv_comparativo <- ggplot(
       colour = color
     ),
     inherit.aes = FALSE,
-    size = 3
+    size = 4.5
   ) +
 
   # Etiquetas de las temporadas
@@ -217,7 +217,7 @@ heatmap_dpv_comparativo <- ggplot(
     ),
     inherit.aes = FALSE,
     fontface = "bold",
-    size = 3
+    size = 5
   ) +
 
   # Colores de los tratamientos
@@ -265,7 +265,7 @@ heatmap_dpv_comparativo <- ggplot(
 
   # Títulos y etiquetas
   labs(
-    title = "Déficit de Presión de Vapor - Alto Patache",
+    title = NULL,
     subtitle = "Exterior v/s Interior invernadero",
     x = NULL,
     y = NULL,
@@ -276,10 +276,12 @@ heatmap_dpv_comparativo <- ggplot(
   theme_minimal() +
   theme(
     panel.grid = element_blank(),
+
     strip.text = element_text(
       face = "bold",
-      size = 10
+      size = 16
     ),
+
     panel.spacing = unit(0.4, "cm"),
     legend.key.height = unit(0.7, "cm")
   )
