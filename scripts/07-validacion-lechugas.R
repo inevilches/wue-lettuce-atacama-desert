@@ -1,7 +1,8 @@
 
-#06-validacion-lechugas.R
+#07-validacion-lechugas.R
 # Validación de la base de datos de lechugas para los análisis de
 # crecimiento y Eficiencia del Uso del Agua gravimétrica.
+# Se usa en scripts 09, 10 y 12.
 
 # 1. Cargar librerías
 
@@ -340,3 +341,10 @@ lechugas_validadas %>%
   `==`(64) %>%
   print()
 
+# 5. Creación de figuras intermedias vacías.
+# Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
+# se crea un documento con la numeración del script anterior a este que no
+# tiene figura en esas carpetas.
+
+file.create("plot/07-sin-figura.txt")
+file.create("pdf/07-sin-figura.txt")
