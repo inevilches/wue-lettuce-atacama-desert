@@ -176,17 +176,19 @@ Visualmente, observamos que el T1 en verano al interior del invernadero muestra 
 
 Como nuestro experimento se realizó en distintos momentos temporales, el mapa de calor nos permite observar en qué periodos la demanda evaporativa fue mayor, pero no permite distinguir el efecto de los tratamientos sobre el DPV. Debido a que los tratamientos modifican el ambiente del invernadero de una forma pasiva, el DPV interior depende tanto de las condiciones ambientales exteriores como del tratamiento ambiental aplicado. Así, para comparar el comportamiento de cada tratamiento por sobre el DPV, realizamos regresiones lineales entre los valores de DPV interior y exterior del invernadero:
 
+<h3 align="center">Regresión lineal entre el DPV del interior y exterior del invernadero</h3>
+
 <table>
     </td>
     <td width="35%">
-      <img src="plot/04-regresion-dpv.png"
+      <img src="plot/05-regresion-dpv.png"
            alt="Regresión DPV invernadero"
            width="100%">
     </td>
   </tr>
 </table>
 
-Podemos observar que las diferencias entre tratamientos son más evidentes durante el verano. En verano, el tratamiento 1 presenta una tasa de incremento del DPV interior mayor que con el tratamiento 2. En cambio, el tratamiento 2 muestra una relación más estable tanto en invierno como en verano, con valores de pendiente similares en ambos periodos.
+Podemos observar que las diferencias entre tratamientos son más evidentes durante el verano. En verano, el tratamiento 1 presenta una tasa de incremento del DPV interior mayor que con el tratamiento 2. En cambio, el tratamiento 2 muestra una relación más estable tanto en invierno como en verano, con valores de pendiente similares en ambos periodos. 
 
 Así, se sugiere que el tratamiento 2 ayudaría a mantener un ambiente con una menor demanda evaporativa al interior del invernadero, particularmente en verano y con condiciones de mayor DPV exterior.
 
