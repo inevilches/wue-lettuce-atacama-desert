@@ -165,14 +165,14 @@ Para analizar cómo los tratamientos dentro del invernadero afectaron el valor d
 <table>
     </td>
     <td width="35%">
-      <img src="plot/03-heatmap-dpv-comparativo.png"
+      <img src="plot/04-heatmap-dpv-comparativo.png"
            alt="Heatmap DPV fuera del invernadero"
            width="100%">
     </td>
   </tr>
 </table>
 
-Visualmente, observamos que el T1 en verano al interior del invernadero muestra la mayor demanda evaporativa de las 4 combinaciones temporada-tratamiento, especialmente en las horas centrales del día.
+Visualmente, observamos que el T1 en verano al interior del invernadero muestra la mayor demanda evaporativa de las 4 combinaciones temporada-tratamiento, especialmente en las horas centrales del día. Al revisar los datos, vemos que en todos los meses el DPV promedio mensual fue mayor al interior del invernadero respecto al exterior. La mayor diferencia porcentual entre el DPV al interior del invernadero respecto al exterior se da en diciembre (54.7%), mientras que la menor diferencia es en julio (12.6%).
 
 Como nuestro experimento se realizó en distintos momentos temporales, el mapa de calor nos permite observar en qué periodos la demanda evaporativa fue mayor, pero no permite distinguir el efecto de los tratamientos sobre el DPV. Debido a que los tratamientos modifican el ambiente del invernadero de una forma pasiva, el DPV interior depende tanto de las condiciones ambientales exteriores como del tratamiento ambiental aplicado. Así, para comparar el comportamiento de cada tratamiento por sobre el DPV, realizamos regresiones lineales entre los valores de DPV interior y exterior del invernadero:
 
