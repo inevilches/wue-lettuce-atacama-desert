@@ -1,9 +1,22 @@
+
+#02-grafico-niebla-comparativo.R
+# Creación gráfico de barras comparativo de la captación
+# promedio de agua niebla al día en las localidades del
+# estudio del Fondecyt 13220028.
+# Datos obtenidos de Albornoz et al. (2023).
+
+# 1. Cargar librerías
+
 library(readxl)
 library(tidyverse)
+
+# 2. Importar datos
 
 niebla <- read_excel(
   "data/data-bibliografia/data-bibliografia-niebla.xlsx"
 )
+
+# 3. Renombrar columnas y ordenar meses.
 
 names(niebla) <- c(
   "mes",
@@ -22,6 +35,7 @@ niebla$mes <- factor(
   )
 )
 
+# 4. Transformación tabla niebla de formato ancho a formato largo.
 
 niebla_largo <- bind_rows(
   niebla %>%
@@ -41,8 +55,9 @@ niebla_largo <- bind_rows(
     )
 )
 
-
 View(niebla_largo)
+
+# 5. Construcción gráfico de barras comparativo.
 
 
 grafico_niebla_comparativo <- ggplot(
@@ -92,6 +107,10 @@ grafico_niebla_comparativo <- ggplot(
 
 grafico_niebla_comparativo
 
+# 6. Exportación gráfico final.
+
+# Guardar en formato PNG
+
 ggsave(
   filename = "plot/02-grafico-niebla-comparativo.png",
   plot = grafico_niebla_comparativo,
@@ -101,8 +120,9 @@ ggsave(
   dpi = 300
 )
 
+# Guardar en formato PDF
 ggsave(
-  filename = "manuscrito/02-grafico-niebla-comparativo.pdf",
+  filename = "pdf/02-grafico-niebla-comparativo.pdf",
   plot = grafico_niebla_comparativo,
   width = 10,
   height = 6,
