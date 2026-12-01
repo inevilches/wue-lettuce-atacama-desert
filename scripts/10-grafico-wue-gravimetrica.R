@@ -336,7 +336,7 @@ grafico_wue <- ggplot(
   ) +
   labs(
     x = NULL,
-    y = "WUE gravimétrica (g/L)",
+    y = "g/L",
     fill = "Tratamiento",
     caption = "Barras de error: desviación estándar entre repeticiones (n = 2)"
   ) +
@@ -428,7 +428,7 @@ formula_wue_grav <- ggplot() +
     "text",
     x = 0,
     y = 0,
-    label = 'WUE == frac("Biomasa (g)", "Consumo hídrico (L)")',
+    label = 'WUE[grav] == frac("Biomasa (g)", "Consumo hídrico (L)")',
     parse = TRUE,
     size = 7
   ) +
