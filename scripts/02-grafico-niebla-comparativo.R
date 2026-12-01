@@ -17,7 +17,7 @@ niebla <- read_excel(
 )
 # Revisamos contenido de la planilla
 
-View(niebla)
+#View(niebla)
 
 # Meses están en inglés. Debemos transformarlos.
 
@@ -75,7 +75,7 @@ niebla_largo <- bind_rows(
     )
 )
 
-View(niebla_largo)
+#View(niebla_largo)
 
 # 5. Construcción gráfico de barras comparativo.
 
@@ -99,8 +99,8 @@ grafico_niebla_comparativo <- ggplot(
   ) +
   scale_fill_manual(
     values = c(
-      "Alto Patache" = "#0D0887",
-      "Falda Verde" = "#F0F921"
+      "Alto Patache" = "#477D91",
+      "Falda Verde" = "#CC79A7"
     )
   ) +
   scale_y_continuous(
