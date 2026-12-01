@@ -2,6 +2,10 @@
 #03-validacion-ambiental.R
 # Validación para los scripts 04, 05 y 06 de los datos ambientales
 # interiores y exteriores del invernadero.
+# Se usa en scripts:
+#04-heatmap-dpv-comparativo
+#05-regresion-dpv
+#06-boxplot-dli-inside
 
 #03-validacion-ambiental.R
 
