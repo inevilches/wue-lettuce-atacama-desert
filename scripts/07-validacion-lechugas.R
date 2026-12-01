@@ -2,7 +2,9 @@
 #07-validacion-lechugas.R
 # Validación de la base de datos de lechugas para los análisis de
 # crecimiento y Eficiencia del Uso del Agua gravimétrica.
-# Se usa en scripts 09, 10 y 12.
+# Se usa en scripts:
+#09-validacion-biomasa-agua.R
+
 
 # 1. Cargar librerías
 
@@ -341,6 +343,16 @@ lechugas_validadas %>%
   `==`(64) %>%
   print()
 
+# Mediante la revisión del porcentaje de materia seca, se identificaron y
+# excluyeron 14 registros anómalos:
+# 7 asociados a hojas y 7 asociados a raíces.
+# Ninguno de los registros excluidos corresponde al DAT 28,
+# por lo que se conservan las 64 observaciones a cosecha
+# para el análisis de WUE gravimétrica.
+# Los registros validados se encuentran en el objeto
+# lechugas_validadas, que será utilizado en los análisis
+# posteriores de biomasa y WUE gravimétrica.
+
 # 5. Creación de figuras intermedias vacías.
 # Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
 # se crea un documento con la numeración del script anterior a este que no
@@ -348,3 +360,5 @@ lechugas_validadas %>%
 
 file.create("plot/07-sin-figura.txt")
 file.create("pdf/07-sin-figura.txt")
+
+
