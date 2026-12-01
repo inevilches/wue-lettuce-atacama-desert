@@ -237,7 +237,7 @@ En la literatura se suelen omitir los detalles del cálculo, por lo que se dific
 
 Para el consumo hídrico, solo se consideró el consumo de solución nutritiva durante un ciclo de cultivo correspondiente a 28 días, calculado como la suma de los litros de solución nutritiva consumidos a diario por la mesa completa. En ese periodo, la solución nutritiva de la piscina no fue rellenada ni renovada. No se consideró el agua de la limpieza inicial ni final, ni tampoco se diferenciaron los consumos por evaporación de los consumos de transpiración.
 
-<h3 align="center">Cálculo WUE gravimétrica lechugas con peso fresco y seco</h3>
+<h3 align="center">Cálculo WUE gravimétrica lechugas a los 28 días después de trasplante</h3>
 
 <table>
     </td>
@@ -248,6 +248,9 @@ Para el consumo hídrico, solo se consideró el consumo de solución nutritiva d
     </td>
   </tr>
 </table>
+
+<sub>**Nota**: De un total de 1.792 datos utilizados para el cálculo del volumen de agua, 6 datos anómalos fueron reemplazados con una interpolación mediante el promedio de su valores inmediatamente anterior y posterior.</sub>
+
 
 En la figura, podemos observar que en todos los casos las plantas producidas bajo el ambiente del tratamiento 2 (T2) presentan una mayor WUE gravimétrica, es decir, se produjeron más gramos por litro de agua, obteniendo una mayor Eficiencia en el Uso del Agua. En invierno, el promedio de la WUE del tratamiento 2 fue entre un 37,4 y un 38,3% superior a la del tratamiento 1, mientras que en verano, esta diferencia fue de entre un 46,3 y un 47,1 %. 
 
@@ -320,51 +323,69 @@ El ambiente donde se produce la mayor WUE gravimétrica no es donde se genera la
 - Beck, H. E., Zimmermann, N. E., McVicar, T. R., Vergopolan, N., Berg, A., & Wood, E. F. (2018). Present and future köppen-geiger climate classification maps at 1-km resolution. Scientific Data, 5. https://doi.org/10.1038/sdata.2018.214
 - Yáñez, R., Navea, J., & Jara, B. (2023). Inseguridad alimentaria en Chile: una perspectiva multidimensional. https://rimisp.org/inseguridad-alimentaria-en-chile-una-perspectiva-multidimensional/
 
-## :pink_heart: Agradecimientos e inspiraciones :star2:
-
-- Agradezco en primer lugar a la profesora [Sara Acevedo](https://github.com/Saryace), por mostrarnos y enseñarnos con mucha paciencia esta herramienta tan valiosa que ha inspirado una nueva forma de ver mis próximos pasos en el estudio de mi doctorado.
-- A [Francisca Narbona](https://github.com/francisca-imn), en cuyo repo [mbl-fog-dew-thermodynamics](https://github.com/francisca-imn/mbl-fog-dew-thermodynamics) me inspiré para ordenar y estructurar este repositorio.
-- A [Danurys Lara](https://github.com/danurys), que luego de la clase de revisiones del viernes 27 de noviembre mostró muy buenas ideas para incorporar en mi propio repo.
-- Especialmente a [Mariana Moreno](https://github.com/runaweay). Gracias por su apoyo durante todo el semestre y por explicarme cosas básicas que no entendía al estar introduciéndome en R. Gracias amiga!! :heart_hands:
-
 # 2. Documentación técnica del repositorio
 
 ## :file_folder: Estructura del repositorio
-```
-wue-lettuce-atacama-desert
-├── README.md
-├── data/
-│   └── data-raw/
-      └── data-raw-hobo-inside.xlsx
-      └── data-raw-hobo-outside.xlsx
-      └── data-raw-lettuce.xlsx
-      └── data-raw-pool.xlsx
-│   └── data-literature/
-      └── data-literature-food-insecurity.xlsx
-      └── data-literature-fog.xlsx
-      └── data-literature-pib-sap.xlsx
-      └── data-literature-precipitation.xlsx
-├── scripts/
-    ├── 01-plot-fog-comparative.R
-    ├── 02-plot-growth-curve-lettuce.R
-    └── 03-*(tbb)*
-└── plots/
-    ├── 01-plot-fog-comparative.png
-    ├── 02-plot-growth-curve-lettuce.png
-    └── 03-*(tbb)*
-└── images-/
-    ├── 01-shelf-jumbo-santiago1
-    ├── 02-shelf-jumbo-santiago2
-    └── 03-fogcollector-chañaral
-    └── 04-
-    └── 05-*(tbb)*
 
+```text
+wue-lettuce-atacama-desert/
+│
+├── data/                               # Bases de datos utilizadas
+│   ├── data-literature-fog.xlsx          # Datos bibliográficos de captación de niebla
+│   ├── data-raw-hobo-inside.xlsx         # Datos ambientales interior del invernadero
+│   ├── data-raw-hobo-outside.xlsx        # Datos ambientales exterior del invernadero
+│   ├── data-raw-lettuce.xlsx             # Datos de biomasa y fisiología de lechugas
+│   └── data-raw-pool.xlsx                # Datos de las piscinas de cultivo
+│
+├── images/                             # Imágenes de apoyo y contextualización
+│
+├── scripts/                            # Scripts de validación y análisis en R
+│   ├── 01-mapa-lugares-estudio.R         # Creación mapa estudio niebla
+│   ├── 02-grafico-niebla-comparativo.R   # Gráfico de barras captación de niebla
+│   ├── 03-validacion-ambiental.R         # Validación datos data-raw-hobo-inside y data-raw-hobo-outside
+│   ├── 04-heatmap-dpv-comparativo.R      # Mapa de calor DPV interior y exterior invernadero
+│   ├── 05-regresion-dpv.R                # Regresión lineal DVP interior v/s DPV exterior invernadero
+│   ├── 06-boxplot-dli-inside.R           # Diagrama de caja DLI interior invernadero
+│   ├── 07-validacion-lechugas.R          # Validación datos data-raw-lettuce
+│   ├── 08-validacion-piscinas.R          # Validación datos data-raw-pool
+│   ├── 09-validacion-biomasa-agua.R      # Validación datos WUE gravimétrica con script 07 y 08
+│   ├── 10-grafico-wue-gravimetrica.R     # Gráfico de barras WUE gravimétrica
+│   └── 11-tabla-wue-fisiologica.R        # Tabla resultados WUE fisiológica
+│
+├── plot/                               # Figuras y tablas en formato PNG y Markdown
+│   ├── 01-mapa-lugares-estudio.png
+│   ├── 02-grafico-niebla-comparativo.png
+│   ├── 03-sin-figura.txt                 # Archivo tipo texto para mantener numeración correlativa al script asociado
+│   ├── 04-heatmap-dpv-comparativo.png
+│   ├── 05-regresion-dpv.png
+│   ├── 06-boxplot-dli-inside.png
+│   ├── 07-sin-figura.txt                 # Archivo tipo texto para mantener numeración correlativa al script asociado
+│   ├── 08-sin-figura.txt                 # Archivo tipo texto para mantener numeración correlativa al script asociado
+│   ├── 09-sin-figura.txt                 # Archivo tipo texto para mantener numeración correlativa al script asociado
+│   ├── 10-grafico-wue-gravimetrica.png
+│   ├── 11-tabla-wue-fisiologica.md
+│   └── 11-tabla-wue-fisiologica.png
+│
+├── pdf/                                # Figuras y tablas en formato PDF (misma estructura que plot/)
+│
+├── renv/                               # Configuración del entorno de R
+│   ├── .gitignore
+│   ├── activate.R
+│   └── settings.json
+│
+├── .gitignore                          
+├── .Rprofile                           # Activación automática de renv
+├── renv.lock                           # Registro de dependencias y sus versiones
+├── prompt-datos-simulados.md           # Archivo .md del prompt para simulación de datos
+├── README.md                           # Documentación general del proyecto
+└── wue-lettuce-atacama-desert.Rproj    # Archivo del proyecto de RStudio
 ```
 
-## :robot: Diccionarios
+## 	:memo: Diccionarios
+
+Para la base de datos de lechugas, uso de agua y ambiente de invernadero se consideraron las siguientes variables:
 
 ### :leafy_green: data-raw-lettuce
-Como base, partí con una planilla excel donde yo asigné las columnas y la base de los datos de identificación:
 
 | Variable | Significado | Tipo | Valores admitidos |
 |---|---|---|---|
@@ -387,12 +408,7 @@ Como base, partí con una planilla excel donde yo asigné las columnas y la base
 | e_leaves_umol-m2-s1 | Transpiración, en mmol H₂O m⁻² s⁻¹ | Numérica | >0 (sin NA)|
 | gs_leaves_umol-m2-s1 | Conductancia estomática, en mmol H₂O m⁻² s⁻¹ | Numérica | >0 (sin NA)|
 
-
-  
-
-
 ### :droplet: data-raw-pool
-La base de los datos identificatorios siguió la misma lógica de la planilla data-raw-lechugas, solo con nuevos datos que eran exclusivos para el agua. 
 
 | Variable | Significado | Tipo | Valores admitidos |
 |---|---|---|---|
@@ -410,12 +426,7 @@ La base de los datos identificatorios siguió la misma lógica de la planilla da
 | ph_pool_no-unit | pH de la solución nutritiva | Numérico | 1-14 (sin NA) |
 | ce_pool_ds-m | Conductividad eléctrica de la solución nutritiva, en dS m⁻² | Numérico | >= 0 (sin NA) |
 
-
-
-
 ### :house_with_garden: data-raw-hobo-inside y data-raw-hobo-outside
-
-Como base, las columnas de la planilla excel son las siguientes (los datos cambiaron a hobo_in o hobo_out dependiendo de si los datos meteorológicos son medidos dentro o fuera del invernadero):
 
 | Variable | Significado | Tipo | Valores admitidos|
 |---|---|---|---|
@@ -425,6 +436,29 @@ Como base, las columnas de la planilla excel son las siguientes (los datos cambi
 | radiation_hobo-in_umol-m2-s1 / radiation_hobo-out_umol-m2-s1 | Dato de sensor de radiación PAR, en µmol m⁻² s⁻¹| Numérica | 0 - 2200 (sin NA) |
 | temperature_hobo-in_c / temperature_hobo-out_c | Dato de sensor de temperatura, en °C| Numérica | 0 - 50 (sin NA) |
 | hr_hobo-in_% / hr_hobo-out_% | Dato de sensor de humedad relativa, en % | Numérica | 1 - 100 (sin NA) |
+
+## 	:clipboard: Validación de datos
+
+Este estudio realizó una validación de los datos de las planillas utilizadas. Se realizaron 3 scripts de validación general basada en las variables y sus valores admitidos señalados en la sección "Diccionarios". Posterior a la validación general, se incluyó una revisión de los datos basada en su secuencia, cantidad, duplicidad, presencial de NA, etc. para la búsqueda de valores anómalos, tal como se indica en el siguiente cuadro:
+
+| Script | Variables validadas | Validación diccionario | Valores anómalos encontrados y corregidos |
+|---|---|---|---|
+|`03-validacion-ambiental.R`| Temperatura, humedad relativa y radiación | OK |---|
+|`07-validacion-lechugas.R`| Peso fresco y seco de parte aérea y raíces | OK | Se identifican 14 registros con valores anómalos de biomasa y se excluyen para su uso posterior |
+|`08-validacion-piscinas.R`| Número de plantas, volumen de la piscina| OK | Se identifican 6 valores anómalos de volumen de la piscina y se interpolan para su uso posterior |
+|`09-validacion-biomasa-agua.R`| variables usadas en script `07-validacion-lechugas.R` y script `08-validacion-piscinas.R` | OK |---|
+
+Los datos anómalos de biomasa de lechuga se excluyeron para uso posterior debido a que no generan un impedimento para calcular las variables deseadas en el estudio. En cambio, los valores anómalos de volumen de las piscinas fueron interpolados mediante un promedio debido a la necesidad de utilizar estos datos para los cálculos de las variables deseadas.
+
+Al momento de utilizar los datos para realizar figuras y gráficos, se realizó una validación extra de los datos basada en valores esperados y se encontró solo una anomalía en los valores de radiación PAR de la planilla  [data-raw-hobo-inside](data/data-raw-hobo-inside.xlsx). Los valores nocturnos de radiación PAR, entre las 0-4 am, muestran un registro residual de 1,2 µmol m⁻² s⁻¹, por lo que se reemplazan todos los registros menores a 1,2 por 0. El detalle del procedimiento se encuentra registrado en el script `06-boxplot-dli-inside.R`. 
+
+
+## 	:clipboard: Otros 
+
+- Para mantener la misma numeración entre los scripts y las figuras generadas a partir de ellos, se crearon 4 archivos "sin figura" en formato .txt en la carpeta [`plot/`](plot/) y su réplica en la carpeta [`pdf/`](pdf/).
+
+La numeración de estos archivos sin figura corresponden a la numeración de los scripts creados para la validación de los datos.
+
 
 ## :package: Reproducibilidad del repositorio
 
@@ -460,7 +494,12 @@ Si el entorno se encuentra correctamente sincronizado, se obtendrá el siguiente
 
 La biblioteca local de paquetes no se incluye en el repositorio, ya que puede reconstruirse a partir del archivo `renv.lock`.
 
+## :pink_heart: Agradecimientos e inspiraciones :star2:
 
+- Agradezco en primer lugar a la profesora [Sara Acevedo](https://github.com/Saryace), por mostrarnos y enseñarnos con mucha paciencia esta herramienta tan valiosa que ha inspirado una nueva forma de ver mis próximos pasos en el estudio de mi doctorado.
+- A [Francisca Narbona](https://github.com/francisca-imn), en cuyo repo [mbl-fog-dew-thermodynamics](https://github.com/francisca-imn/mbl-fog-dew-thermodynamics) me inspiré para ordenar y estructurar este repositorio.
+- A [Danurys Lara](https://github.com/danurys), que luego de la clase de revisiones del viernes 27 de noviembre mostró muy buenas ideas para incorporar en mi propio repo.
+- Especialmente a [Mariana Moreno](https://github.com/runaweay). Gracias por su apoyo durante todo el semestre y por explicarme cosas básicas que no entendía al estar introduciéndome en R. Gracias amiga!! :heart_hands:
 
 
 
