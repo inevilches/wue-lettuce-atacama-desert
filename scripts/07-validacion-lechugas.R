@@ -81,13 +81,13 @@ diccionario_lechugas <- tribble(
   "leaf-area_leaves_cm2",
   "numérica", "> 0", FALSE,
 
-  "A_leaves_umol-m2-s1",
+  "a_leaves_umol-m2-s1",
   "numérica", "> 0", FALSE,
 
-  "E_leaves_umol-m2-s1",
+  "e_leaves_mmol-m2-s1",
   "numérica", "> 0", FALSE,
 
-  "gs_leaves_umol-m2-s1",
+  "gs_leaves_mol-m2-s1",
   "numérica", "> 0", FALSE
 )
 
