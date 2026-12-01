@@ -1,7 +1,8 @@
 
-#07-validacion-piscinas.R
-# Validación de la base de datos de piscinas para los análisis
-# de consumo de agua y Eficiencia del Uso del Agua gravimétrica.
+#08-validacion-piscinas.R
+# Validación de la base de datos de lechugas para los análisis de
+# crecimiento y Eficiencia del Uso del Agua gravimétrica.
+# Se usa en scripts 09, 10 y 12.
 
 # 1. Cargar librerías
 
@@ -372,3 +373,10 @@ validacion_temporal %>%
 
 # Todo dio True
 
+# 5. Creación de figuras intermedias vacías.
+# Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
+# se crea un documento con la numeración del script anterior a este que no
+# tiene figura en esas carpetas.
+
+file.create("plot/08-sin-figura.txt")
+file.create("pdf/08-sin-figura.txt")
