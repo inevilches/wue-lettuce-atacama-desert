@@ -386,7 +386,7 @@ formula_wue_intri <- ggplot() +
     "text",
     x = 0,
     y = 0,
-    label = 'WUE [intr]~"(µmol CO₂ mmol⁻¹ H₂O)"  ==  frac(A,g[s])',
+    label = 'WUE [intr]~"(µmol CO₂ mol⁻¹ H₂O)"  ==  frac(A,g[s])',
     parse = TRUE,
     size = 7
   ) +
