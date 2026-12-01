@@ -25,10 +25,13 @@
 library(tidyverse)
 library(sf)
 library(rnaturalearth)
+library(rnaturalearthdata)
+library(rnaturalearthhires)
 library(ggrepel)
 library(ggimage)
 library(ggspatial)
 library(patchwork)
+
 
 # 2. Crear tabla ubicaciones localidades
 

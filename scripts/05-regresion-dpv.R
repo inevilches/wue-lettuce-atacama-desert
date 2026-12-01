@@ -214,6 +214,20 @@ count(dpv_comparativo, temporada, tratamiento)
 
 #Suma total: 1464, 1488, 1464, 1416, 1.464 = 7.296 registros.
 
+# 6.3 Filtrado de registros para el análisis de regresión
+# Se excluyen los registros correspondientes a septiembre
+# y octubre, que no poseen temporada ni tratamiento asignado.
+
+dpv_regresion <- dpv_comparativo %>%
+  filter(
+    !is.na(temporada),
+    !is.na(tratamiento)
+  )
+
+glimpse(dpv_regresion)
+
+#view(dpv_regresion)
+
 # 7. Regresión lineal del DPV exterior e interior
 
 # 7.1 Agrupación y anidación de los datos

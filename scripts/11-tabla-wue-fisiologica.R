@@ -312,7 +312,7 @@ tabla_wue_fisio <- tableGrob(
 
   theme = ttheme_minimal(
     base_size = 12,
-    base_family = "Arial",
+    base_family = "sans",
 
     core = list(
       fg_params = list(col = "black"),
@@ -354,7 +354,7 @@ ggsave(
   height = 3,
   units = "in",
   device = grDevices::cairo_pdf,
-  family = "Arial",
+  family = "sans",
   bg = "white"
 )
 
