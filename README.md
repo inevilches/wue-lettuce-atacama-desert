@@ -82,8 +82,8 @@ Las siguientes fotografías muestran cómo funciona el invernadero y cómo se ve
 </table>
 
 
-A continuación es posible observar los sitios de estudios y la cantidad de agua captada a partir de la niebla en dichas localidades. La cantidad de agua captada se mide en litros por m² de malla. 
-El mapa de las localidades y de los litros de agua de niebla colectados se obtuvieron de Albornoz et al. (2023). 
+A continuación es posible observar los sitios de estudios y la cantidad de agua captada a partir de la niebla en dichas localidades. La cantidad de agua captada se mide en litros por m² de malla de atrapaniebla. 
+El mapa de las localidades y dos datos de captura de agua de niebla se obtuvo de Albornoz et al. (2023). 
 
 <h3 align="center">Ubicación invernaderos del estudio y captación diaria de agua de niebla por localidad</h3>
 
@@ -140,7 +140,7 @@ Las temporadas utilizadas fueron dos: invierno y verano, con dos ciclos producti
 
 ***1. ¿Qué tratamiento modifica el ambiente del interior del invernadero a una situación favorable para aumentar la Eficiencia en el Uso del Agua y de qué forma?***
 
-Analizaremos el ambiente de invernadero al que estuvieron expuestas las plantas en las combinaciones de temporada y tratamientos considerando temperatura, humedad relativa, radiación PAR y horas de luz.
+Analizaremos el ambiente de invernadero al que estuvieron expuestas las plantas en las combinaciones de temporada y tratamientos considerando temperatura, humedad relativa, radiación PAR y horas de luz. Debemos tener en cuenta que, de forma general, la Eficiencia en el Uso del Agua (WUE) está referida a la cantidad de biomasa producida por litro de agua. Una situación favorable para aumentar la WUE puede darse debido a un aumento en la biomasa producida o a una reducción en la cantidad de agua utilizada para la misma cantidad de biomasa.
 
 ### :thermometer: Ambiente de invernadero: DPV
 
