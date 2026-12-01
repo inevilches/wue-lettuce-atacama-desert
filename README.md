@@ -441,6 +441,11 @@ Para reproducir los análisis:
    ```r
    renv::restore()
    ```
+Este comando instalará las dependencias del proyecto de acuerdo con las versiones registradas en el archivo `renv.lock`. Este proceso puede tardar algunos minutos y requiere conexión a internet si los paquetes no están disponibles localmente. Si se solicita confirmación para instalar los paquetes, ingresar `y`.
+
+Si el entorno se encuentra correctamente sincronizado, se obtendrá el siguiente mensaje:
+
+> No issues found -- the project is in a consistent state.
 
 4. Comprobar la consistencia del entorno:
 
@@ -448,11 +453,13 @@ Para reproducir los análisis:
    renv::status()
    ```
 
-5. Ejecutar los scripts de la carpeta `scripts/` siguiendo su orden numérico.
+5. Ejecutar los scripts de la carpeta `scripts/` siguiendo su orden numérico. Esto puede realizarse abriendo cada script y seleccionando la opción **Source** en RStudio, o directamente desde la consola de R. Por ejemplo:
 
-Los gráficos y tablas generados se encuentran en las carpetas `plot/` y `pdf/`.
+   ```r
+   source("scripts/01-mapa-lugares-estudio.R")
 
 La biblioteca local de paquetes no se incluye en el repositorio, ya que puede reconstruirse a partir del archivo `renv.lock`.
+
 
 
 
