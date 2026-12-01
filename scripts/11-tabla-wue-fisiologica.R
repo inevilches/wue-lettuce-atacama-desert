@@ -5,7 +5,8 @@
 # según temporada y tratamiento.
 # considerar WUE instantánea (A/E) y
 # WUE intrínseca (A/gs).
-# Usa script 07-validacion-lechugas.R.
+# Usa lo realizado en script:
+# 07-validacion-lechugas.R.
 
 # 1. Cargar librerías
 
