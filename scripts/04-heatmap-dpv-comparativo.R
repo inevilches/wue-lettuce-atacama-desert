@@ -1,5 +1,7 @@
 
-#03-heatmap-dpv-comparativo.R
+#04-heatmap-dpv-comparativo.R
+#Construcción heatmap comparando dpv interior y exterior invernadero.
+#Usa validación de script 03-validacion-ambiental.R
 
 # 1. Instalar paquete para mapa de calor y cargar librerías
 
@@ -344,10 +346,4 @@ View(dpv_diferencias)
 #La mayor diferencia % es en diciembre (54.7%)
 #La menor diferencia % es en julio (12.6%)
 
-# 8. Creación de figuras intermedias vacías.
-# Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
-# se crea un documento con la numeración del script anterior a este que no
-# tiene figura en esas carpetas.
 
-file.create("plot/03-sin-figura.txt")
-file.create("pdf/03-sin-figura.txt")
