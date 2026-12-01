@@ -1,5 +1,5 @@
 
-#09-grafico-wue-gravimetrica.R
+#10-grafico-wue-gravimetrica.R
 # Cálculo y comparación de la Eficiencia del Uso del Agua
 # gravimétrica a los 28 días después de trasplante,
 # según temporada y tratamiento.
@@ -388,6 +388,8 @@ wue_comparacion <- wue_resumen %>%
 
 print(wue_comparacion, width = Inf)
 
+#Conclusiones
+
 # Independientemente de la métrica de biomasa utilizada,
 # el tratamiento 2 presentó una mayor WUE gravimétrica
 # en ambas temporadas.
@@ -398,6 +400,8 @@ print(wue_comparacion, width = Inf)
 # En verano, esta diferencia fue de entre un 46,3 y un 47,1 %.
 
 # La mayor WUE gravimétrica se obtuvo en verano, tratamiento 2.
+
+
 
 # 11. Crear fórmula WUE para el README
 
