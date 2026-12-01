@@ -117,6 +117,8 @@ Las siguientes fotografías muestran cómo funciona el invernadero y cómo se ve
 A continuación es posible observar los sitios de estudios y la cantidad de agua captada a partir de la niebla en dichas localidades. La cantidad de agua captada se mide en litros por m² de malla. 
 El mapa de las localidades y de los litros de agua de niebla colectados se obtuvieron de Albornoz et al. (2023). 
 
+<h3 align="center">Ubicación invernaderos del estudio y captación diaria de agua de niebla por localidad</h3>
+
 <table>
     </td>
     <td width="35%">
