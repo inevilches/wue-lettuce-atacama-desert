@@ -106,12 +106,13 @@ Considerando estos antecedentes, tenemos una fuente de agua que, si bien no llev
 
 ### *Qué busca esta investigación*
 
-Buscamos aumentar la eficiencia del uso del agua en producciones de lechugas hidropónicas de un invernadero localizado en la costa de Tarapacá mediante la manipulación de la temperatura, radiación y déficit de presión de vapor. A través de distintos ambientes de un invernadero de bajo costo, tanto en invierno como en verano, se evaluará qué condiciones ambientales son las que llevan a una mayor producción de kilos por litro de agua bajo las condiciones ambientales de extrema aridez del desierto de Atacama. 
+Buscamos aumentar la Eficiencia del Uso del Agua (WUE en inglés) en producciones de lechugas hidropónicas de un invernadero localizado en la costa de Tarapacá mediante la manipulación de la temperatura, radiación y déficit de presión de vapor. A través de distintos ambientes de un invernadero de bajo costo, tanto en invierno como en verano, se evaluará qué condiciones ambientales son las que llevan a una mayor producción de kilos por litro de agua bajo las condiciones ambientales de extrema aridez del desierto de Atacama. 
 
 ## :question: Preguntas exploratorias
-1. ¿Qué ambiente permite producir la mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?
-2. El ambiente donde se produce la mayor eficiencia de agua gravimétrica a cosecha, ¿es el mismo donde se produce la mayor eficiencia del uso de agua fisiológica?
-3. ¿Cómo se modifica la Eficiencia en el Uso del Agua en los distintos ambientes a medida que las lechugas crecen en el invernadero?
+1. ¿Qué tratamiento modifica el ambiente del interior del invernadero a una situación favorable para aumentar la Eficiencia en el Uso del Agua y de qué forma?
+2. ¿Qué ambiente permite producir la mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?
+3. El ambiente donde se produce la mayor eficiencia de agua gravimétrica a cosecha, ¿es el mismo donde se produce la mayor eficiencia del uso de agua fisiológica?
+  
 
 ## ⚙️ Metodología del estudio
 
@@ -124,11 +125,14 @@ Para ello, se cultivarán lechugas (*Lactuca sativa*) del tipo Española cv. Fab
 Las temporadas utilizadas fueron dos: invierno y verano, con dos ciclos productivos para cada época (dos repeticiones). Los tratamientos ambientales también fueron dos: T1 y T2, modificando solo las condiciones ambientales al interior del invernadero de forma pasiva (apertura de ventanas laterales, uso de malla sombreadora) sin dispositivos que modifiquen el ambiente de forma activa como enfriadores, mist, etc. El resto de las condiciones del cultivo se mantuvieron iguales: nutrición, tratamientos fitosanitarios, variedades de las plantas, oxigenación del agua, mantención del pH y la conductividad eléctrica.
 
 ## :microscope: Resultados
-Antes de analizar las preguntas exploratorias, analizaremos el ambiente de invernadero al que estuvieron expuestas las plantas en las combinaciones de temporada y tratamientos:
+
+***1. ¿Qué tratamiento modifica el ambiente del interior del invernadero a una situación favorable para aumentar la Eficiencia en el Uso del Agua y de qué forma?***
+
+Analizaremos el ambiente de invernadero al que estuvieron expuestas las plantas en las combinaciones de temporada y tratamientos considerando temperatura, humedad relativa, radiación PAR y horas de luz.
 
 ### :thermometer: Ambiente de invernadero: DPV
 
-El déficit de presión de vapor (DPV) nos indica qué tan demandante de agua se encuentra una atmósfera, provocando mayor transpiración en las plantas a medida que aumenta el déficit. Según la literatura, un DPV muy alto puede disminuir la Eficiencia en el Uso del Agua.
+El déficit de presión de vapor (DPV) nos indica qué tan demandante de agua se encuentra una atmósfera, provocando mayor transpiración en las plantas a medida que aumenta el déficit. Este índice depende de la temperatura y la humedad relativa. Según la literatura, un DPV muy alto puede disminuir la Eficiencia en el Uso del Agua.
 
 Para analizar cómo los tratamientos dentro del invernadero afectaron el valor del DPV, partimos comparando el valor del DPV al exterior del invernadero en Alto Patache:
 
@@ -176,25 +180,34 @@ A partir de esta figura, es posible observar que durante el invierno las plantas
 
 Al considerar en conjunto los resultados de DPV y DLI, podemos observar que durante el verano el T2 presentó condiciones potencialmente favorables para una alta Eficiencia en el Uso del Agua, al combinar una menor demanda evaporativa con una mayor disponibilidad diaria de luz. Sin embargo, dado que los tratamientos se realizaron en distintos períodos temporales, estas diferencias no pueden atribuirse exclusivamente al efecto del tratamiento. Será necesario analizar el crecimiento de las plantas y su consumo de agua para determinar si estas condiciones ambientales se traducen en una mayor Eficiencia en el Uso del Agua.
 
-### Eficiencia del Uso del Agua a los 28 días de trasplante
-Respondiendo la pregunta 1: 
+### Respuesta:
 
-***¿Qué ambiente permite producir la mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?***
+A partir de los datos obtenidos, podemos inclinarnos hacia el tratamiento 2 como el ambiente que produce una situación más favorable para una mayor Eficiencia en el Uso del Agua. Esta diferencia es especialmente notoria durante el verano, donde el tratamiento 2 presenta una condición de menor Déficit de Presión de Vapor promedio y mayor Integral Diaria de Luz, favoreciendo tanto una menor demanda evaporativa de la atmósfera como un mayor potencial de producción de biomasa respecto al tratamiento 1. En invierno, si bien no se observa una gran diferencia entre tratamientos respecto al DPV, este índice es levemente menor para el tratamiento 2, mientras que la disponibilidad de radiación fotosintéticamente activa es mayor en el tratamiento 1, reflejada en un mayor DLI. Por lo tanto, durante esta temporada no se observa una combinación de ambas variables ambientales igualmente favorable para el tratamiento 2 como la observada durante el verano.
+
+Estas condiciones ambientales sugieren un mayor potencial para alcanzar una mayor Eficiencia en el Uso del Agua bajo el tratamiento 2, particularmente durante el verano, lo que deberá contrastarse con los resultados de producción de biomasa, consumo de agua y respuesta fisiológica de las plantas.
+
+### :droplet: Eficiencia del Uso del Agua a los 28 días de trasplante
+
+***2. ¿Qué ambiente permite producir la mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante?***
 
 Esta pregunta nos invita a calcular la Eficiencia del Uso del Agua gravimétrica (WUE gravimétrica), analizando en qué ambiente obtuvimos una mayor cantidad de gramos de lechuga por litro de agua. Antes de mostrar los resultados, es necesario aclarar que la WUE gravimétrica puede calcularse de muchas formas distintas. La fórmula general para el WUE es:
 
 <p align="center">
-  <img src="images/10-formula-wue.png" width="350" alt="Fórmula WUE">
+  <img src="images/10-formula-wue-grav.png" width="350" alt="Fórmula WUE gravimétrica">
 </p>
 
 En la literatura se suelen omitir los detalles del cálculo, por lo que se dificulta la comparación de estos valores entre distintos estudios. Así, en este experimento, la WUE gravimétrica se calculó de 4 formas distintas:
 
-| Gráfico WUE | Biomasa utilizada (g) | Consumo hídrico total (L) | 
+<div align="center">
+
+| Gráfico WUE gravimétrica | Biomasa utilizada (g) | Consumo hídrico total (L) | 
 |---|---|---|
 | a)  | Peso fresco de hojas | Consumo en un ciclo de cultivo | 
 | b)  | Peso fresco total (peso fresco hojas + peso fresco raíces) | Consumo en un ciclo de cultivo | 
 | c)  | Peso seco de hojas | Consumo en un ciclo de cultivo | 
 | d)  | Peso seco total (peso seco hojas + peso seco raíces) | Consumo en un ciclo de cultivo | 
+
+</div>
 
 Para el consumo hídrico, solo se consideró el consumo de solución nutritiva durante un ciclo de cultivo correspondiente a 28 días, calculado como la suma de los litros de solución nutritiva consumidos a diario por la mesa completa. En ese periodo, la solución nutritiva de la piscina no fue rellenada ni renovada. No se consideró el agua de la limpieza inicial ni final, ni tampoco se diferenciaron los consumos por evaporación de los consumos de transpiración.
 
@@ -212,15 +225,39 @@ Para el consumo hídrico, solo se consideró el consumo de solución nutritiva d
 
 En la figura, podemos observar que en todos los casos las plantas producidas bajo el ambiente del tratamiento 2 (T2) presentan una mayor WUE gravimétrica, es decir, se produjeron más gramos por litro de agua, obteniendo una mayor Eficiencia en el Uso del Agua. En invierno, el promedio de la WUE del tratamiento 2 fue entre un 37,4 y un 38,3% superior a la del tratamiento 1, mientras que en verano, esta diferencia fue de entre un 46,3 y un 47,1 %. 
 
-### Comparación Eficiencia del Uso del Agua gravimétrica y fisiológica
-Respondiendo la pregunta 2: 
+### Respuesta:
 
-*El ambiente donde se produce la mayor eficiencia de agua gravimétrica a cosecha, ¿es el mismo donde se produce la mayor eficiencia del uso de agua fisiológica?*
+El ambiente del tratamiento 2 es el que permite producir una mayor cantidad de gramos por litro de agua en lechuga hidropónica a los 28 días después de trasplante, especialmente en verano, calculado bajo cuatro metodologías de cálculo de WUE diferentes.
 
-### Evolución Eficiencia del Uso del Agua a partir del crecimiento de las lechugas
-Respondiendo la pregunta 3:
+### :seedling: Comparación Eficiencia del Uso del Agua gravimétrica y fisiológica
 
-*¿Cómo se modifica la Eficiencia en el Uso del Agua en los distintos ambientes a medida que las lechugas crecen en el invernadero?*
+***3. El ambiente donde se produce la mayor Eficiencia de Agua gravimétrica a cosecha, ¿es el mismo donde se produce la mayor Eficiencia del Uso de agua Fisiológica?***
+
+Como el ambiente donde se producía la mayor WUE gravimétrica era el tratamiento 2, para responder esta interrogante analizaremos si en el mismo tratamiento también observamos mayores valores de WUE fisiológica.
+
+A partir de los datos colectados, podemos medir dos indicadores de WUE fisiológica: la WUE instantánea y la WUE intrínseca. 
+
+En la planilla correspondiente a las lechugas, podemos observar los siguientes dados colectados a partir de un IRGA (InfraRed Gas Analyzer):
+
+<div align="center">
+
+| Variable | Símbolo | Unidad | 
+|---|---|---|
+| Tasa de asimilación neta de CO₂  | A | µmol CO₂ m⁻² s⁻¹ | 
+| Tasa de transpiración  | E | mmol H₂O m⁻² s⁻¹ | 
+| Conductancia estomática al vapor de agua  | gₛ | mol H₂O m⁻² s⁻¹ | 
+
+</div>
+
+Las fórmulas para cada indicador son las siguientes:
+
+<p align="center">
+  <img src="images/11-formula-wue-insta.png" width="45%" alt="WUE instantáneo">
+  <img src="images/12-formula-wue-intri.png" width="45%" alt="WUE intrínseco">
+</p>
+
+En la literatura, estos valores suelen medirse al punto de cosecha. Por lo tanto, compararemos ambos indicadores a los 28 días después de transplante (DAT).
+
 
 ## :books: Bibliografía
 - Albornoz, F.; del Río, C.; Carter, V.; Escobar, R.; Vásquez, L. (2023). Fog Water Collection for Local Greenhouse Vegetable Production in the Atacama Desert. Sustainability, 15, 15720. https://doi.org/10.3390/su152215720
