@@ -1,8 +1,10 @@
 
-#08-validacion-biomasa-agua.R
+#09-validacion-biomasa-agua.R
 # Validación de la correspondencia entre las bases de datos de lechugas y piscinas,
 # cálculo del consumo diario y acumulado de agua por planta e
 # integración de los datos de biomasa y consumo de agua para los análisis de WUE gravimétrica.
+# Usa lo realizado en scripts 07 y 08.
+# Este script se usará para script 10 y 12.
 
 # 1. Cargar librerías
 
@@ -326,17 +328,25 @@ lechugas_agua %>%
 
 # Se obtiene la base de datos integrada "lechugas_agua",
 # con 1778 registros y 20 columnas.
-#
+
 # Esta base contiene los datos de biomasa y el consumo
 # diario y acumulado de agua por planta para cada DAT.
-#
+
 # Se conservaron los 64 registros correspondientes al DAT 28.
-#
+
 # La base de datos será utilizada para los siguientes análisis:
 # - Consumo de agua por planta.
 # - Curvas de crecimiento de las lechugas.
 # - WUE gravimétrica a cosecha.
 # - Evolución de la WUE gravimétrica durante el ciclo de cultivo.
-#
+
 # La WUE gravimétrica no podrá calcularse para el DAT 1,
 # debido a que el consumo acumulado de agua es igual a cero.
+
+# 8. Creación de figuras intermedias vacías.
+# Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
+# se crea un documento con la numeración del script anterior a este que no
+# tiene figura en esas carpetas.
+
+file.create("plot/09-sin-figura.txt")
+file.create("pdf/09-sin-figura.txt")
