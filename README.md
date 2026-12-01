@@ -251,9 +251,16 @@ En la planilla correspondiente a las lechugas, podemos observar los siguientes d
 
 Las fórmulas para cada indicador son las siguientes:
 
+
+### WUE instantáneo:
+
 <p align="center">
   <img src="images/11-formula-wue-insta.png" width="45%" alt="WUE instantáneo">
-  
+  </p>
+
+### WUE intrínseco:
+
+  <p align="center">
   <img src="images/12-formula-wue-intri.png" width="45%" alt="WUE intrínseco">
 </p>
 
