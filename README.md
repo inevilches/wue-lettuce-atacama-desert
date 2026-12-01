@@ -278,9 +278,24 @@ Las fórmulas para cada indicador son las siguientes:
 
 En la literatura, estos valores suelen medirse al punto de cosecha. Por lo tanto, compararemos ambos indicadores a los 28 días después de transplante (DAT).
 
+Los resultados fueron los siguientes:
+
+| Temporada | Tratamiento | A (µmol CO₂ m⁻² s⁻¹) | E (mmol H₂O m⁻² s⁻¹) | gs (mol H₂O m⁻² s⁻¹) | WUE inst. (µmol CO₂ mmol⁻¹ H₂O) | WUE intri. (µmol CO₂ mol⁻¹ H₂O) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Invierno | 1 | 11.87 ± 2.08 | 2.91 ± 0.53 | 0.314 ± 0.060 | 4.08 ± 0.03 | 37.96 ± 0.65 |
+| Invierno | 2 | 15.60 ± 1.99 | 3.80 ± 0.53 | 0.410 ± 0.060 | 4.11 ± 0.06 | 38.16 ± 0.84 |
+| Verano | 1 | 15.51 ± 2.45 | 3.90 ± 0.64 | 0.407 ± 0.069 | 3.98 ± 0.02 | 38.09 ± 0.33 |
+| Verano | 2 | 21.60 ± 1.82 | 5.40 ± 0.43 | 0.567 ± 0.039 | 4.01 ± 0.02 | 38.18 ± 0.52 |
+
+Para ambas temporadas, el tratamiento 2 muestra mayores tasas de asimilación de CO₂, transpiración y conductancia estomática. En valores porcentuales, el T2 superó al T1 en asimilación de CO₂ entre un 31,4 y 39,3%, en transpiración entre un 30,5 y 38,6% y en conductancia estomática entre un 30,7 y un 39,1%. Sin embargo, estos incrementos no se reflejan en una mayor WUE fisiológica ni cuando es medida como WUE instantáneo ni como WUE intrínseco.
+
+### Respuesta:
+
+El ambiente donde se produce la mayor WUE gravimétrica no es donde se genera la mayor WUE fisiológica a cosecha debido a que no existen grandes diferencias en estos parámetros entre ambos tratamientos.
 
 ## :books: Bibliografía
 - Albornoz, F.; del Río, C.; Carter, V.; Escobar, R.; Vásquez, L. (2023). Fog Water Collection for Local Greenhouse Vegetable Production in the Atacama Desert. Sustainability, 15, 15720. https://doi.org/10.3390/su152215720
+- Beck, H. E., Zimmermann, N. E., McVicar, T. R., Vergopolan, N., Berg, A., & Wood, E. F. (2018). Present and future köppen-geiger climate classification maps at 1-km resolution. Scientific Data, 5. https://doi.org/10.1038/sdata.2018.214
 - Yáñez, R., Navea, J., & Jara, B. (2023). Inseguridad alimentaria en Chile: una perspectiva multidimensional. https://rimisp.org/inseguridad-alimentaria-en-chile-una-perspectiva-multidimensional/
 
 # 2. Documentación técnica del repositorio
