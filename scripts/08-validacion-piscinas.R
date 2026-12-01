@@ -233,7 +233,8 @@ piscinas %>%
 
 # Para el WUE gravimétrico, debemos calcular el consumo de agua por planta diario y sumarlos.
 # Como necesitamos los valores faltantes, decidimos interpolarlos.
-# Armamos tabla con valor anterior y posterior al valor erróneo para luego interpolar:
+# Armamos tabla con valor anterior y posterior al valor erróneo para luego interpolar
+# los 6 valores anómalos encontrados:
 
 # 4.5 Revisión de los registros anómalos de volumen
 
@@ -375,10 +376,13 @@ validacion_temporal %>%
 
 # Todo dio True
 
+
 # La base de datos original se mantiene sin modificaciones.
 # Los registros validados se encuentran en el objeto
 # piscinas_validadas, que será utilizado para los análisis
 # de consumo de agua y WUE gravimétrica.
+# Se encontraron 6 valores anómalos por el volumen de la piscina y se interpolan
+# para su uso posterior.
 
 # 5. Creación de figuras intermedias vacías.
 # Para mantener el orden numérico de la carpeta /plot y /pdf con el script,
