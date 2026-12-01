@@ -15,7 +15,7 @@ library (ggh4x)
 
 # 2. Obtención de la base de datos validada
 
-source("scripts/08-validacion-biomasa-agua.R")
+source("scripts/09-validacion-biomasa-agua.R")
 
 # 2.1 Revisión de la base de datos integrada
 
@@ -252,7 +252,7 @@ wue_grafico <- wue_resumen %>%
     tratamiento = factor(
       treatment,
       levels = c(1, 2),
-      labels = c("Tratamiento 1", "Tratamiento 2")
+      labels = c("1", "2")
     ),
 
     metrica = factor(
@@ -308,26 +308,30 @@ grafico_wue <- ggplot(
     y = list(
       scale_y_continuous(
         limits = c(0, 80),
-        breaks = seq(0, 80, 20)
+        breaks = seq(0, 80, 20),
+        expand = expansion(mult = c(0, 0.05))
       ),
       scale_y_continuous(
         limits = c(0, 80),
-        breaks = seq(0, 80, 20)
+        breaks = seq(0, 80, 20),
+        expand = expansion(mult = c(0, 0.05))
       ),
       scale_y_continuous(
         limits = c(0, 4),
-        breaks = seq(0, 4, 1)
+        breaks = seq(0, 4, 1),
+        expand = expansion(mult = c(0, 0.05))
       ),
       scale_y_continuous(
         limits = c(0, 4),
-        breaks = seq(0, 4, 1)
+        breaks = seq(0, 4, 1),
+        expand = expansion(mult = c(0, 0.05))
       )
     )
   ) +
   scale_fill_manual(
     values = c(
-      "Tratamiento 1" = "#0072B2",
-      "Tratamiento 2" = "#E69F00"
+      "1" = "#0072B2",
+      "2" = "#E69F00"
     )
   ) +
   labs(
@@ -339,9 +343,19 @@ grafico_wue <- ggplot(
   theme_bw() +
   theme(
     legend.position = "bottom",
+    legend.title = element_text(size = 14),
+    legend.text = element_text(size = 13),
+
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
+
+    strip.text = element_text(size = 16, face = "bold"),
+
+    axis.text.x = element_text(size = 16, color = "black"),
+    axis.text.y = element_text(size = 16, color = "black"),
+    axis.title.y = element_text(size = 16, face = "bold"),
+
+    plot.caption = element_text(size = 15)
   )
 
 print(grafico_wue)
@@ -352,7 +366,7 @@ print(grafico_wue)
 # 9.1 Exportación en formato PNG
 
 ggsave(
-  filename = "plot/09-grafico-wue-gravimetrica.png",
+  filename = "plot/10-grafico-wue-gravimetrica.png",
   plot = grafico_wue,
   width = 12,
   height = 9,
@@ -363,7 +377,7 @@ ggsave(
 # 9.2 Exportación en formato PDF
 
 ggsave(
-  filename = "pdf/09-grafico-wue-gravimetrica.pdf",
+  filename = "pdf/10-grafico-wue-gravimetrica.pdf",
   plot = grafico_wue,
   width = 12,
   height = 9,
