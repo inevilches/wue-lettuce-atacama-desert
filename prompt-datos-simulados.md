@@ -24,9 +24,9 @@ Como base, partí con una planilla excel donde yo asigné las columnas y la base
 | fresh-weight_leaves_g | Peso fresco hojas, en gramos | Numérica | >0 (sin NA)|
 | dry-weight_leaves_g | Peso seco hojas, en gramos | Numérica | >0 (sin NA)|
 | leaf-area_leaves_cm2 | Área de las hojas, en cm² | Numérica | >0 (sin NA)|
-| A_leaves_umol-m2-s1 | Fotosíntesis neta, en µmol CO₂ m⁻² s⁻¹ | Numérica | >0 (sin NA)|
-| E_leaves_umol-m2-s1 | Transpiración, en µmol H₂O m⁻² s⁻¹ | Numérica | >0 (sin NA)|
-| gs_leaves_umol-m2-s1 | Conductancia estomática, en µmol H₂O m⁻² s⁻¹ | Numérica | >0 (sin NA)|
+| a_leaves_umol-m2-s1 | Fotosíntesis neta, en µmol CO₂ m⁻² s⁻¹ | Numérica | >0 (sin NA)|
+| e_leaves_umol-m2-s1 | Transpiración, en mmol H₂O m⁻² s⁻¹ | Numérica | >0 (sin NA)|
+| gs_leaves_umol-m2-s1 | Conductancia estomática, en mmol H₂O m⁻² s⁻¹ | Numérica | >0 (sin NA)|
 
 **Para los datos "Indicado en el prompt", esto fue lo indicado a Chat GPT:**
 
