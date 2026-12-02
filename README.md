@@ -439,7 +439,7 @@ Para la base de datos de lechugas, uso de agua y ambiente de invernadero se cons
 
 ## 	:clipboard: Validación de datos
 
-Este estudio realizó una validación de los datos de las planillas utilizadas. Se realizaron 3 scripts de validación general basada en las variables y sus valores admitidos señalados en la sección "Diccionarios". Posterior a la validación general, se incluyó una revisión de los datos basada en su secuencia, cantidad, duplicidad, presencial de NA, etc. para la búsqueda de valores anómalos, tal como se indica en el siguiente cuadro:
+Este estudio realizó una validación de los datos de las planillas utilizadas. Se realizaron 3 scripts de validación general basada en las variables y sus valores admitidos señalados en la sección "Diccionarios" y uno exclusivamente para el cálculo de la WUE gravimétrica. Posterior a la validación general, se incluyó una revisión de los datos basada en su secuencia, cantidad, duplicidad, presencial de NA, etc. para la búsqueda de valores anómalos, tal como se indica en el siguiente cuadro:
 
 | Script | Variables validadas | Validación diccionario | Valores anómalos encontrados y corregidos |
 |---|---|---|---|
